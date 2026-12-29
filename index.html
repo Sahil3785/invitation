@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya weds Preeti | 25 January 2027</title>
+<meta name="description" content="With the blessings of our elders, you are invited to the wedding of Aditya and Preeti on Monday, 25 January 2027.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d3b3e">
+<meta property="og:title" content="Aditya weds Preeti">
+<meta property="og:description" content="Monday, 25 January 2027. Tap to open your invitation.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --peacock:#0d3b3e; --deep:#082a2d; --ivory:#fff6e3;
+  --marigold:#f2a01e; --rani:#a8154f; --ink:#2b2320;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.08rem/1.65 Mukta,sans-serif;color:var(--ink);background:var(--ivory);overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,h3{font-family:"Rozha One",serif;font-weight:400;line-height:1.12}
+h2{font-size:clamp(2rem,8vw,3rem);color:var(--rani);text-align:center;margin-bottom:2rem}
+section{padding:4.5rem 1.25rem}
+.wrap{max-width:680px;margin:auto}
+.center{text-align:center}
+[hidden]{display:none!important}
+
+/* Doors */
+#doors{display:none;position:fixed;inset:0;z-index:20;overflow:hidden}
+.js #doors{display:block}
+.door{
+  position:absolute;top:0;bottom:0;width:50%;
+  background-color:var(--peacock);
+  background-image:
+    radial-gradient(circle at 50% 50%,transparent 11px,rgba(242,160,30,.45) 12px 13px,transparent 14px),
+    radial-gradient(circle at 50% 50%,rgba(242,160,30,.6) 3px,transparent 4px);
+  background-size:44px 44px;
+  box-shadow:inset 0 0 0 10px var(--deep),inset 0 0 0 13px var(--marigold);
+  transition:transform 1.7s cubic-bezier(.7,0,.2,1);
+}
+.door.l{left:0;transform-origin:left}
+.door.r{right:0;transform-origin:right}
+#doors.open .l{transform:perspective(1200px) rotateY(-105deg)}
+#doors.open .r{transform:perspective(1200px) rotateY(105deg)}
+#openBtn{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:230px;height:230px;border-radius:50%;cursor:pointer;
+  border:4px double var(--marigold);outline:10px solid var(--rani);
+  background:var(--ivory);color:var(--rani);font:600 1rem Mukta,sans-serif;
+  transition:opacity .4s;
+}
+#openBtn b{display:block;font:400 3.2rem/1.1 "Rozha One",serif}
+#openBtn:focus-visible{border-color:var(--ink)}
+#doors.open #openBtn{opacity:0}
+
+/* Hero */
+.hero{
+  min-height:100vh;padding:0 1rem 4rem;color:var(--ink);
+  background:radial-gradient(circle at 50% 35%,#17595c,var(--deep));
+}
+.toran{display:block;width:100%;height:84px}
+.arch{
+  width:min(100%,430px);margin:1.5rem auto 0;padding:88px 1.4rem 2.6rem;text-align:center;
+  background:var(--ivory);border-radius:999px 999px 14px 14px;
+  border:3px solid var(--marigold);box-shadow:0 0 0 9px var(--rani),0 0 0 12px var(--marigold);
+}
+.ganesh{color:var(--rani);font-weight:600}
+.guest{margin-top:1rem;font-weight:600;overflow-wrap:anywhere}
+.blessing{margin:1rem auto;max-width:17rem;line-height:1.45}
+.arch h1{font-size:clamp(3rem,15vw,4.4rem);color:var(--rani)}
+.arch h1 span{display:block;font:400 1.2rem/1.6 Mukta,sans-serif;color:var(--ink)}
+.date{margin-top:1.2rem;font:400 1.4rem/1.3 "Rozha One",serif;color:var(--peacock)}
+
+/* Countdown */
+.count{background:var(--marigold);padding:2rem 1rem;text-align:center}
+#timer{display:flex;justify-content:center;gap:clamp(1rem,6vw,3rem)}
+#timer b{display:block;font:400 clamp(2rem,10vw,3.4rem)/1 "Rozha One",serif;color:var(--deep)}
+
+/* Families */
+.person+.person{margin-top:2.6rem}
+.person h3{font-size:2.3rem;color:var(--peacock)}
+.shlok{max-width:32rem;margin:0 auto 2.5rem;font-style:italic}
+
+/* Functions */
+.events{background:var(--peacock);color:var(--ivory)}
+.events h2,.route h2{color:var(--marigold)}
+.day{border-top:1px solid rgba(242,160,30,.5);padding:1.6rem 0}
+.day h3{color:var(--marigold);font-size:1.5rem;margin-bottom:.7rem}
+.day dl{display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;font-size:1.2rem}
+.day dd{font-weight:600;white-space:nowrap}
+
+/* Baraat */
+.route{background:var(--deep);color:var(--ivory)}
+.stops{list-style:none;padding:0;border-left:3px dotted var(--marigold);margin-left:.6rem}
+.stops li{position:relative;padding:0 0 2.2rem 1.8rem}
+.stops li:last-child{padding-bottom:0}
+.stops li::before{content:"";position:absolute;left:-11px;top:.45rem;width:19px;height:19px;border-radius:50%;background:var(--marigold);border:4px solid var(--rani)}
+.stops h3{font-size:1.5rem}
+.btn{
+  display:inline-block;margin:.8rem .4rem 0 0;padding:.7rem 1.3rem;border-radius:6px;
+  background:var(--marigold);color:var(--deep);font-weight:600;text-decoration:none;
+}
+.btn:focus-visible,#music:focus-visible{outline:3px solid var(--rani);outline-offset:3px}
+
+/* Note */
+.note{
+  max-width:440px;margin:auto;padding:2.2rem 1.6rem;text-align:center;
+  background:#ffd978;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(43,35,32,.2);
+}
+.note p{font:400 1.45rem/1.4 "Rozha One",serif;color:var(--rani)}
+.note footer{margin-top:1rem;font-weight:600}
+
+/* Closing */
+.names{font-size:1.15rem}
+.host{margin-top:2.2rem}
+.host h3{font-size:1.7rem;color:var(--peacock)}
+.end{background:var(--rani);color:var(--ivory);text-align:center}
+.end h2{color:var(--ivory);margin-bottom:.6rem}
+
+#music{
+  position:fixed;right:14px;bottom:14px;z-index:15;padding:.6rem 1rem;border-radius:99px;
+  border:2px solid var(--marigold);background:var(--deep);color:var(--ivory);
+  font:600 .95rem Mukta,sans-serif;cursor:pointer;
+}
+.petal{
+  position:fixed;top:-30px;z-index:10;width:13px;height:17px;pointer-events:none;
+  background:var(--marigold);border-radius:80% 10% 80% 20%;animation:fall linear forwards;
+}
+.petal:nth-of-type(odd){background:#d9346f}
+@keyframes fall{to{transform:translate(70px,110vh) rotate(620deg)}}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.js .reveal.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .door,.js .reveal{transition:none}
+  .petal{display:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div id="doors">
+  <div class="door l"></div><div class="door r"></div>
+  <button id="openBtn" type="button"><b>A &amp; P</b>Tap to open</button>
+</div>
+
+<main id="site">
+  <header class="hero">
+    <svg class="toran" aria-hidden="true">
+      <defs>
+        <pattern id="garland" width="120" height="84" patternUnits="userSpaceOnUse">
+          <g fill="#f2a01e">
+            <circle cx="0" cy="8" r="10"/><circle cx="15" cy="22" r="9"/>
+            <circle cx="45" cy="39" r="9"/><circle cx="75" cy="39" r="9"/>
+            <circle cx="105" cy="22" r="9"/><circle cx="120" cy="8" r="10"/>
+          </g>
+          <g fill="#e4611b">
+            <circle cx="29" cy="32" r="9"/><circle cx="60" cy="42" r="10"/><circle cx="91" cy="32" r="9"/>
+          </g>
+          <path d="M60 50q11 15 0 32q-11-17 0-32z" fill="#6fa34a"/>
+          <path d="M0 18q11 15 0 32zM120 18q-11 15 0 32z" fill="#6fa34a"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="84" fill="url(#garland)"/>
+    </svg>
+    <div class="arch">
+      <p class="ganesh">॥ Shri Ganeshaya Namah ॥</p>
+      <p class="guest" id="guest" hidden></p>
+      <p class="blessing">With the infinite grace of God and the blessings of our ancestors</p>
+      <h1>Aditya <span>weds</span> Preeti</h1>
+      <p class="date">Monday, 25 January 2027</p>
+    </div>
+  </header>
+
+  <div class="count">
+    <div id="timer">
+      <div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div>
+      <div><b id="m">0</b>minutes</div><div><b id="s">0</b>seconds</div>
+    </div>
+    <p id="begun" hidden>The celebrations have begun!</p>
+  </div>
+
+  <section>
+    <div class="wrap center reveal">
+      <h2>The Families</h2>
+      <p class="shlok">May Lord Vishnu, Garudadhwaja, the lotus-eyed Hari, bring auspiciousness to all.</p>
+      <div class="person">
+        <h3>Aditya</h3>
+        <p>Grandson of Late Smt. Murti Devi and Shri Amar Singh Swami</p>
+        <p>Son of Smt. Sapna and Shri Shiv Kumar Swami</p>
+        <p>Village Mundi (Nangal), District Rewari, Haryana</p>
+      </div>
+      <div class="person">
+        <h3>Preeti</h3>
+        <p>Daughter of Smt. Babita and Shri Manoj Swami</p>
+        <p>Najafgarh, New Delhi-43</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="events">
+    <div class="wrap">
+      <h2>Wedding Functions</h2>
+      <div class="day reveal">
+        <h3>Saturday, 23 January</h3>
+        <dl>
+          <dt>Preetibhoj (feast)</dt><dd>11:00 AM</dd>
+          <dt>Bhaat</dt><dd>2:00 PM</dd>
+          <dt>Lagan</dt><dd>4:00 PM</dd>
+        </dl>
+      </div>
+      <div class="day reveal">
+        <h3>Sunday, 24 January</h3>
+        <dl><dt>Chaak</dt><dd>2:00 PM</dd></dl>
+      </div>
+      <div class="day reveal">
+        <h3>Monday, 25 January</h3>
+        <dl>
+          <dt>Ghudchadhi</dt><dd>12:00 noon</dd>
+          <dt>Baraat departure</dt><dd>4:00 PM</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="route">
+    <div class="wrap reveal">
+      <h2>Join the Baraat</h2>
+      <ol class="stops">
+        <li>
+          <h3>Our home</h3>
+          <p>Village Mundi (Nangal), District Rewari, Haryana</p>
+          <p>Departs Monday, 25 January at 4:00 PM</p>
+          <a class="btn" id="homeMap" target="_blank" rel="noopener" hidden>Map to our home</a>
+        </li>
+        <li>
+          <h3>Afariyas Farm</h3>
+          <p>IGL CNG Station, Village Paprawat, Najafgarh, New Delhi-43</p>
+          <a class="btn" id="venueMap" target="_blank" rel="noopener" hidden>Map to the venue</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <blockquote class="note">
+      <p>Old times are gone, it's the age of WhatsApp and Facebook! Forget them for a while and do come to my bhaiya's wedding, pleaj pleaj!</p>
+      <footer>Aarav Swami</footer>
+    </blockquote>
+  </section>
+
+  <section style="padding-top:1rem">
+    <div class="wrap center reveal">
+      <h2>Awaiting Your Presence</h2>
+      <p class="names">Shri Nihal, Shri Mahavir (SI HP), Ravidutt (Teacher), Vikas, Mahesh, Ayush, Anish<br>and the entire Swami family</p>
+      <div class="host">
+        <p>With regards</p>
+        <h3>Shri Amar Singh Swami</h3>
+        <p>and all relatives and friends</p>
+        <p>Swami Sweet and Restaurant (Dholu)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <h2>See you at the wedding</h2>
+    <p>Your presence and blessings will complete our joy.</p>
+    <a class="btn" id="calendar" target="_blank" rel="noopener">Add to Google Calendar</a>
+    <a class="btn" id="share" target="_blank" rel="noopener">Share on WhatsApp</a>
+  </section>
+</main>
+
+<button id="music" type="button" hidden>Pause music</button>
+<audio id="song" loop preload="none"></audio>
+
+<script>
+/* ===== EDIT HERE ===== */
+const HOME_MAP  = "";   // paste Google Maps link for Village Mundi
+const VENUE_MAP = "";   // paste Google Maps link for Afariyas Farm
+const SONG      = "";   // e.g. "song.mp3", kept beside index.html
+/* ===================== */
+
+const $ = id => document.getElementById(id);
+const site = $('site'), doors = $('doors'), song = $('song'), music = $('music');
+
+document.body.classList.add('locked');
+site.inert = true;
+
+[['homeMap', HOME_MAP], ['venueMap', VENUE_MAP]].forEach(([id, url]) => {
+  if (url) { $(id).href = url; $(id).hidden = false; }
+});
+
+const guest = new URLSearchParams(location.search).get('to');
+if (guest) {
+  $('guest').textContent = 'Dear ' + guest.slice(0, 60) + ',';
+  $('guest').hidden = false;
+}
+
+$('openBtn').addEventListener('click', () => {
+  doors.classList.add('open');
+  document.body.classList.remove('locked');
+  site.inert = false;
+  setTimeout(() => doors.remove(), 1800);
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('i');
+    p.className = 'petal';
+    p.style.left = Math.random() * 95 + 'vw';
+    p.style.animationDuration = 5 + Math.random() * 5 + 's';
+    p.style.animationDelay = Math.random() * 5 + 's';
+    p.addEventListener('animationend', () => p.remove());
+    document.body.append(p);
+  }
+  if (SONG) {
+    song.src = SONG;
+    song.play().then(() => { music.hidden = false; }).catch(() => {});
+  }
+}, { once: true });
+
+music.addEventListener('click', () => {
+  if (song.paused) { song.play(); music.textContent = 'Pause music'; }
+  else { song.pause(); music.textContent = 'Play music'; }
+});
+
+const target = new Date('2027-01-25T16:00:00+05:30').getTime();
+function tick() {
+  const left = Math.floor((target - Date.now()) / 1000);
+  if (left <= 0) {
+    $('timer').hidden = true;
+    $('begun').hidden = false;
+    clearInterval(clock);
+    return;
+  }
+  $('d').textContent = Math.floor(left / 86400);
+  $('h').textContent = Math.floor(left / 3600) % 24;
+  $('m').textContent = Math.floor(left / 60) % 60;
+  $('s').textContent = left % 60;
+}
+const clock = setInterval(tick, 1000);
+tick();
+
+$('calendar').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+  action: 'TEMPLATE',
+  text: 'Aditya weds Preeti',
+  dates: '20270125/20270126',
+  details: 'Ghudchadhi: 12:00 noon. Baraat departure from Village Mundi: 4:00 PM.',
+  location: 'Afariyas Farm, IGL CNG Station, Village Paprawat, Najafgarh, New Delhi-43'
+});
+$('share').href = 'https://wa.me/?text=' + encodeURIComponent(
+  'You are invited to the wedding of Aditya and Preeti on Monday, 25 January 2027. ' +
+  location.origin + location.pathname
+);
+
+const items = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  items.forEach(el => io.observe(el));
+} else {
+  items.forEach(el => el.classList.add('show'));
+}
+</script>
+</body>
+</html>
