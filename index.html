@@ -6,12 +6,25 @@
 <title>Aditya weds Preeti | 25 January 2027</title>
 <meta name="description" content="You are invited to the wedding of Aditya and Preeti on Monday, 25 January 2027.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0d0b22">
+<meta name="theme-color" content="#1c0a10">
 <meta property="og:title" content="Aditya weds Preeti">
 <meta property="og:description" content="Monday, 25 January 2027. Tap to open the haveli doors.">
 <meta property="og:type" content="website">
 <!-- WhatsApp preview: put your real address, then remove the comment marks
 <meta property="og:image" content="https://YOUR-SITE.vercel.app/gate.jpg"> -->
+<link rel="preload" as="image" href="gate.jpg" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="palace.jpg" crossorigin>
+<link rel="modulepreload" href="config.js">
+<link rel="modulepreload" href="world.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
+<style>
+body{margin:0;background:#1c0a10}
+#curtain{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;color:#ffd99a;font:italic 1.15rem serif;background:radial-gradient(circle at 50% 45%,#6b1a1f,#1c0a10 65%);transition:opacity .8s}
+#curtain div{position:relative;width:130px;height:130px;display:grid;place-items:center;font:400 4rem/1 serif}
+#curtain div::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #e9b44c44;border-top-color:#ffcf70;animation:turn 1.3s linear infinite}
+.loaded #curtain{opacity:0;pointer-events:none}
+@keyframes turn{to{transform:rotate(360deg)}}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
@@ -19,6 +32,7 @@
 <script type="module" src="main.js"></script>
 </head>
 <body class="locked">
+<div id="curtain" role="status"><div>ॐ</div>Preparing your invitation</div>
 <canvas id="world" aria-hidden="true"></canvas>
 <div id="veil"></div>
 
