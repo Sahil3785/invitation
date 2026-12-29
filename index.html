@@ -19,7 +19,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" crossorigin>
 <style>
 body{margin:0;background:#1c0a10}
-#curtain{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;color:#ffd99a;font:italic 1.15rem serif;background:radial-gradient(circle at 50% 45%,#6b1a1f,#1c0a10 65%);transition:opacity .8s}
+#curtain{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;color:#ffd99a;font:italic 1.15rem serif;background:radial-gradient(circle at 50% 45%,#6b1a1f,#1c0a10 65%);transition:opacity .5s}
 #curtain div{position:relative;width:130px;height:130px;display:grid;place-items:center;font:400 4rem/1 serif}
 #curtain div::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #e9b44c44;border-top-color:#ffcf70;animation:turn 1.3s linear infinite}
 .loaded #curtain{opacity:0;pointer-events:none}
@@ -27,7 +27,7 @@ body{margin:0;background:#1c0a10}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="main.js"></script>
 </head>
@@ -49,14 +49,13 @@ body{margin:0;background:#1c0a10}
 <main id="site">
   <section id="journey">
     <div class="pin">
-      <div class="beat first" data-in="-1" data-out=".24">
-        <p class="ganesh">॥ Shri Ganeshaya Namah ॥</p>
+      <div class="beat first" data-in="-1" data-out=".32">
+        <p class="ganesh" lang="hi">॥ श्री गणेशाय नमः ॥</p>
         <h1><span data-t="groom"></span><small>weds</small><span data-t="bride"></span></h1>
         <p class="date" data-t="dateText"></p>
         <p class="hint">Scroll to walk in</p>
       </div>
-      <div class="beat" data-in=".36" data-out=".62"><p class="line" data-t="invitation"></p></div>
-      <div class="beat" data-in=".68" data-out=".96"><p class="line" data-t="nightLine"></p></div>
+      <div class="beat" data-in=".45" data-out=".88"><p class="line" data-t="invitation"></p></div>
     </div>
   </section>
 
@@ -64,15 +63,22 @@ body{margin:0;background:#1c0a10}
 
   <section class="night center">
     <h2 id="countTitle" data-t="countdownTitle"></h2>
-    <div class="dial" id="dial">
-      <svg viewBox="-160 -160 320 320" aria-hidden="true">
-        <g fill="none" stroke-width="9" transform="rotate(-90)">
-          <g stroke="#ffffff22"><circle r="150"/><circle r="135"/><circle r="120"/><circle r="105"/></g>
-          <circle id="rd" r="150" stroke="#f08a1c" pathLength="100"/><circle id="rh" r="135" stroke="#f4c56a" pathLength="100"/>
-          <circle id="rm" r="120" stroke="#e58aa0" pathLength="100"/><circle id="rs" r="105" stroke="#a99be0" pathLength="100"/>
-        </g>
+    <div class="dial" id="dial" role="img">
+      <svg viewBox="-200 -200 400 400" aria-hidden="true">
+        <defs><radialGradient id="disc"><stop stop-color="#8c1230"/><stop offset=".75" stop-color="#4d0b22"/><stop offset="1" stop-color="#260614"/></radialGradient></defs>
+        <g id="mandala"></g>
+        <circle r="172" fill="url(#disc)" stroke="#e9b44c" stroke-width="3"/>
+        <circle r="154" fill="none" stroke="#e9b44c" stroke-width="1"/>
+        <g id="beads"></g>
       </svg>
-      <div><b id="d">0</b><span>days</span><p><i id="h">0</i> hours<br><i id="m">0</i> minutes<br><i id="s">0</i> seconds</p></div>
+      <div class="leaves" aria-hidden="true">
+        <div class="unit big"><div class="flip" id="fd"></div><span>Days</span></div>
+        <div class="row">
+          <div class="unit"><div class="flip" id="fh"></div><span>Hours</span></div>
+          <div class="unit"><div class="flip" id="fm"></div><span>Minutes</span></div>
+          <div class="unit"><div class="flip" id="fs"></div><span>Seconds</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -99,15 +105,47 @@ body{margin:0;background:#1c0a10}
   <section class="night center" id="venue">
     <h2>The baraat's road</h2>
     <div id="fromPlace" class="place"></div>
-    <svg id="road" viewBox="0 0 300 420" aria-hidden="true">
-      <path d="M150 10C20 90 280 150 150 220S40 330 150 410" fill="none" stroke="#ffffff30" stroke-width="3" stroke-dasharray="3 9"/>
-      <path id="roadPath" d="M150 10C20 90 280 150 150 220S40 330 150 410" fill="none" stroke="#f4a53a" stroke-width="4" pathLength="1"/>
-      <g id="lamp"><circle r="24" fill="#ffb13b" opacity=".25"/><path d="M0 -19Q10 -6 0 2 -10 -6 0 -19Z" fill="#ffd66b"/><path d="M-16 1Q0 6 16 1 12 14 0 14T-16 1Z" fill="#b9592a"/></g>
+    <svg id="road" viewBox="-20 -70 340 490" aria-hidden="true">
+      <defs>
+        <linearGradient id="beam"><stop stop-color="#ffeab0" stop-opacity=".75"/><stop offset="1" stop-color="#ffeab0" stop-opacity="0"/></linearGradient>
+        <linearGradient id="tank" x2="0" y2="1"><stop stop-color="#e04058"/><stop offset="1" stop-color="#7d0f28"/></linearGradient>
+        <g id="wheel">
+          <circle r="15" fill="none" stroke="#111019" stroke-width="5.5"/><circle r="11.5" fill="none" stroke="#d5d8e2" stroke-width="1.4"/>
+          <path d="M-11 0H11M0 -11V11M-7.8 -7.8L7.8 7.8M-7.8 7.8L7.8 -7.8" stroke="#aeb3c0" stroke-width="1"/><circle r="3.4" fill="#d5d8e2"/>
+        </g>
+      </defs>
+      <g fill="none" stroke-linecap="round">
+        <path d="M30 25C200 10 300 50 280 115C262 175 40 170 25 245C10 320 130 370 275 395" stroke="#c99a3f" stroke-width="29"/>
+        <path d="M30 25C200 10 300 50 280 115C262 175 40 170 25 245C10 320 130 370 275 395" stroke="#24222f" stroke-width="25"/>
+        <path d="M30 25C200 10 300 50 280 115C262 175 40 170 25 245C10 320 130 370 275 395" stroke="#fff3dc99" stroke-width="2" stroke-dasharray="9 11"/>
+        <path id="roadPath" d="M30 25C200 10 300 50 280 115C262 175 40 170 25 245C10 320 130 370 275 395" stroke="#ffb03a" stroke-width="4" pathLength="1"/>
+      </g>
+      <g id="bike">
+        <path d="M27 -45L98 -64V-18Z" fill="url(#beam)"/>
+        <g id="rear" transform="translate(-27 -15)"><use href="#wheel" class="spin"/></g>
+        <g id="front" transform="translate(28 -15)"><use href="#wheel" class="spin"/></g>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-27 -15L-8 -18 14 -36M-8 -18L-14 -35H12" stroke="#1b1925" stroke-width="3.5"/>
+          <path d="M28 -15L17 -43" stroke="#c4c8d3" stroke-width="3.5"/>
+          <path d="M5 -13H-38" stroke="#c4c8d3" stroke-width="4"/>
+          <path d="M-45 -20A18 18 0 0 1 -25 -34M12 -26A18 18 0 0 1 44 -24" stroke="#b01c38" stroke-width="3.5"/>
+          <path d="M17 -43L10 -53" stroke="#c4c8d3" stroke-width="2.5"/>
+        </g>
+        <path d="M-9 -30H9L11 -13H-8Z" fill="#8b909d"/><path d="M-8 -26H9M-8 -22H10M-8 -18H10" stroke="#4c4f5b" stroke-width="1.4"/><circle cx="1" cy="-15" r="5" fill="#c4c8d3"/>
+        <path d="M-37 -40C-28 -45 -13 -42 -5 -39L-6 -33H-29Z" fill="#33202a"/>
+        <path d="M-7 -36C-7 -48 13 -51 19 -42L15 -34H-5Z" fill="url(#tank)" stroke="#e9b44c"/>
+        <path d="M-8 -41L5 -31 0 -17" fill="none" stroke="#a3152f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2 -16H7" stroke="#e9b44c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-22 -38L-13 -65Q-4 -72 3 -64L-1 -38Q-11 -34 -22 -38Z" fill="#f6e3b4" stroke="#c99a3f"/>
+        <path d="M-3 -62L2 -51 11 -53" fill="none" stroke="#ecd193" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-10 -64Q-6 -48 1 -60" fill="none" stroke="#f28c1b" stroke-width="3" stroke-dasharray="2.5 1.5"/>
+        <path d="M-8 -80Q-22 -74 -25 -58L-18 -60Q-14 -70 -5 -76Z" fill="#d63a4f"/>
+        <circle cx="0" cy="-75" r="7" fill="#c98b5e"/>
+        <path d="M-9 -77C-11 -92 10 -93 10 -78 4 -82 -3 -82 -9 -77Z" fill="#b01c38"/><path d="M-8 -81Q0 -89 9 -83" fill="none" stroke="#f4c56a" stroke-width="1.6"/><path d="M5 -86Q4 -97 11 -100 13 -92 7 -85Z" fill="#fff3dc"/>
+        <circle cx="22" cy="-43" r="6" fill="#fff0bd" stroke="#c4c8d3" stroke-width="2"/>
+      </g>
     </svg>
     <div id="toPlace" class="place"></div>
   </section>
-
-  <section class="night"><blockquote class="chit"><p data-t="childNote"></p><footer data-t="childName"></footer></blockquote></section>
 
   <section class="night" id="rsvp">
     <h2>Will you join us?</h2>
@@ -133,7 +171,7 @@ body{margin:0;background:#1c0a10}
     <p class="names" data-t="couple"></p>
     <p data-t="closing"></p>
     <p class="hosts" data-t="waiting"></p>
-    <p>With regards<br><strong data-t="host"></strong><br><span data-t="hostNote"></span></p>
+    <div><p>With regards</p><strong data-t="host"></strong><div id="hostLines"></div></div>
     <a class="btn" id="calendar" target="_blank" rel="noopener">Add to Google Calendar</a>
     <a class="btn" id="share" target="_blank" rel="noopener">Share on WhatsApp</a>
   </section>
