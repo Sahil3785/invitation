@@ -136,8 +136,15 @@ addEventListener('deviceorientation', e => {
   state.py = clamp((e.beta - 45) / 30, -1, 1);
 });
 
-/* Load the 3D world, or fall back to the simple version */
-function readyToOpen() { $('seal').disabled = false; $('sealText').textContent = 'Tap to open'; }
+/* Load everything first, then lift the curtain on the finished scene */
+function readyToOpen() {
+  $('seal').disabled = false;
+  $('sealText').textContent = 'Tap to open';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    body.classList.add('loaded');
+    setTimeout(() => $('curtain').remove(), 900);
+  }));
+}
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   body.classList.add('flat');
   readyToOpen();
