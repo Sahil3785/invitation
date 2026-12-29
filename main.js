@@ -6,6 +6,8 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const couple = C.groom + ' & ' + C.bride;
 const body = document.body, site = $('site');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const OPENING_SECONDS = 3.6;      // time from tapping the seal to reaching the lake
 
 history.scrollRestoration = 'manual';
 scrollTo(0, 0);
@@ -17,12 +19,13 @@ document.title = `${C.groom} weds ${C.bride} | ${C.dateText}`;
 document.querySelectorAll('[data-t]').forEach(el => { el.textContent = el.dataset.t === 'couple' ? couple : C[el.dataset.t]; });
 const guest = new URLSearchParams(location.search).get('to');
 if (guest) $('guest').textContent = 'Dear ' + guest.slice(0, 50) + ',';
-$('prayers').innerHTML = C.prayers.map(([m, t]) =>
-  `<p class="mantra">${m.split(' ').map(w => `<span>${esc(w)}</span>`).join(' ')}</p><p>${esc(t)}</p>`).join('');
-$('farman').innerHTML = `<h2>The royal proclamation</h2><p>Be it known to all family and friends that these celebrations will be held at ${esc(C.functionsPlace)}.</p>` +
-  C.days.map(d => `<div class="day"><h3><b>${esc(d.date)}</b>${esc(d.day)}, January</h3><dl>${d.events.map(([time, name, text]) =>
-    `<div><dt><span>${esc(time)}</span>${esc(name)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl></div>`).join('');
+$('prayers').innerHTML = `<p class="mantra" lang="hi">${C.mantra.map(line =>
+  line.split(' ').map(w => `<span>${esc(w)}</span>`).join(' ')).join('<br>')}</p>`;
+$('farman').innerHTML = '<h2>The royal proclamation</h2>' +
+  C.days.map(d => `<div class="day"><h3><b>${esc(d.date)}</b>${esc(d.day)}, January</h3><dl>${d.events.map(([time, name]) =>
+    `<div><dt>${esc(name)}</dt><dd>${esc(time)}</dd></div>`).join('')}</dl></div>`).join('');
 $('families').innerHTML = C.families.map(f => `<article><h3>${esc(f.name)}</h3>${f.lines.map(l => `<p>${esc(l)}</p>`).join('')}</article>`).join('');
+$('hostLines').innerHTML = C.hostLines.map(l => `<p>${esc(l)}</p>`).join('');
 const place = p => `<h3>${esc(p.name)}</h3><p>${esc(p.address)}</p><p>${esc(p.note)}</p>${p.map ? `<a class="btn" href="${esc(p.map)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ''}`;
 $('fromPlace').innerHTML = place(C.from);
 $('toPlace').innerHTML = place(C.to);
@@ -49,10 +52,27 @@ function chime(freq, volume, length) {
 const state = { intro:0, journey:0, after:0, phera:0, lit:0, mandap:false, px:0, py:0 };
 let world = null, opening = false, lastVow = -1;
 const beats = [...document.querySelectorAll('.beat')];
-const mantras = [...document.querySelectorAll('.mantra')].map(el => [el, [...el.children]]);
+const mantras = [...document.querySelectorAll('.mantra')].map(el => [el, [...el.querySelectorAll('span')]]);
 const roadPath = $('roadPath'), roadLength = roadPath.getTotalLength();
+const wheels = [...document.querySelectorAll('.spin')];
 const through = (el, vh) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - vh)); };
 const entering = (el, vh, from = .85, to = .35) => { const r = el.getBoundingClientRect(); return clamp((vh * from - r.top) / (vh * (from - to) + r.height * .5)); };
+
+/* The groom's bike follows the road and turns with every bend */
+let ride = 0;
+function moveBike(targetRide) {
+  ride += (targetRide - ride) * (calm ? 1 : .12);
+  const at = roadLength * ride;
+  const pt = roadPath.getPointAtLength(at);
+  const a = roadPath.getPointAtLength(Math.max(0, at - 3)), b = roadPath.getPointAtLength(Math.min(roadLength, at + 3));
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+  let turn = clamp(dx / len * 1.8, -1, 1);
+  if (Math.abs(turn) < .3) turn = turn < 0 ? -.3 : .3;
+  const lean = clamp(dy / len * 22, -14, 14);
+  $('bike').setAttribute('transform', `translate(${pt.x} ${pt.y + 3}) scale(${turn} 1) rotate(${lean})`);
+  wheels.forEach(w => w.setAttribute('transform', `rotate(${at / 15 * 57.3})`));
+  $('road').style.setProperty('--p', ride);
+}
 
 function readScroll() {
   const vh = innerHeight;
@@ -61,9 +81,9 @@ function readScroll() {
   state.after = clamp((vh - prayer.top) / Math.max(1, phera.top - prayer.top));
   beats.forEach((b, i) => {
     const a = +b.dataset.in, z = +b.dataset.out, p = state.journey;
-    const shown = i === 0 && !body.classList.contains('ready') ? 0 : smooth(a, a + .06, p) * (1 - smooth(z - .06, z, p));
+    const shown = i === 0 && !body.classList.contains('ready') ? 0 : smooth(a, a + .07, p) * (1 - smooth(z - .07, z, p));
     b.style.opacity = shown;
-    b.style.transform = `translateZ(0) scale(${1 + Math.max(0, p - Math.max(a, 0)) * .7})`;
+    b.style.transform = `translateZ(0) scale(${1 + Math.max(0, p - Math.max(a, 0)) * .6})`;
   });
   mantras.forEach(([el, words]) => {
     const p = entering(el, vh, .85, .45);
@@ -79,10 +99,7 @@ function readScroll() {
   const knot = entering($('knot'), vh);
   $('knot').style.setProperty('--p', clamp(knot / .8));
   $('knot').style.setProperty('--tie', smooth(.75, 1, knot));
-  const road = entering($('road'), vh, .75, .3);
-  $('road').style.setProperty('--p', road);
-  const pt = roadPath.getPointAtLength(roadLength * road);
-  $('lamp').setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+  moveBike(entering($('road'), vh, .7, .3));
 
   state.mandap = phera.top < vh * .5;
   $('veil').style.opacity = clamp(1.25 - Math.abs(phera.top / vh - .5) / .4);
@@ -104,8 +121,8 @@ function loop(now) {
   const frame = now - before;
   before = now;
   if (opening) {
-    state.intro = Math.min(1, state.intro + dt / (world ? 5.2 : 1));
-    $('flare').style.opacity = world ? .75 * Math.sin(Math.PI * smooth(.42, .86, state.intro)) : 0;
+    state.intro = Math.min(1, state.intro + dt / (world ? OPENING_SECONDS : .7));
+    $('flare').style.opacity = world ? .7 * Math.sin(Math.PI * smooth(.42, .86, state.intro)) : 0;
     if (state.intro === 1) {
       opening = false;
       $('gate').remove();
@@ -142,10 +159,10 @@ function readyToOpen() {
   $('sealText').textContent = 'Tap to open';
   requestAnimationFrame(() => requestAnimationFrame(() => {
     body.classList.add('loaded');
-    setTimeout(() => $('curtain').remove(), 900);
+    setTimeout(() => $('curtain').remove(), 600);
   }));
 }
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (calm) {
   body.classList.add('flat');
   readyToOpen();
 } else {
@@ -159,7 +176,7 @@ $('seal').addEventListener('click', () => {
   opening = true;
   $('gate').classList.add('open');
   chime(620, .22, 4);
-  setTimeout(() => chime(620, .16, 4), 650);
+  setTimeout(() => chime(620, .16, 4), 550);
   if (C.music) {
     song.src = C.music;
     song.play().then(() => { music.hidden = false; }).catch(() => {});
@@ -170,9 +187,36 @@ music.addEventListener('click', () => {
   else { song.pause(); music.textContent = 'Play music'; }
 });
 
-/* Countdown */
+/* Flip calendar countdown */
+$('mandala').innerHTML = Array.from({ length:36 }, (_, i) =>
+  `<path d="M0 -168C15 -177 11 -192 0 -199C-11 -192 -15 -177 0 -168Z" transform="rotate(${i * 10})" fill="${i % 2 ? '#f28c1b' : '#c42847'}" stroke="#ffdc9c"/>`).join('');
+$('beads').innerHTML = Array.from({ length:60 }, (_, i) =>
+  `<circle class="bead" cy="-163" r="${i % 5 ? 3.6 : 5.4}" transform="rotate(${i * 6})"/>`).join('');
+const beads = [...$('beads').children];
+
+function makeFlip(id) {
+  const root = $(id), half = side => `<div class="half ${side}"><b></b></div>`;
+  root.innerHTML = half('up') + half('down') + `<div class="fold">${half('up')}${half('down')}</div>`;
+  const [up, down, foldUp, foldDown] = root.querySelectorAll('b'), fold = root.querySelector('.fold');
+  let current = null;
+  fold.addEventListener('animationend', () => { down.textContent = current; fold.classList.remove('go'); });
+  return value => {
+    const next = String(value).padStart(2, '0');
+    if (next === current) return;
+    if (current === null || calm) {
+      up.textContent = down.textContent = next;
+    } else {
+      down.textContent = foldUp.textContent = current;
+      up.textContent = foldDown.textContent = next;
+      fold.classList.remove('go');
+      void fold.offsetWidth;
+      fold.classList.add('go');
+    }
+    current = next;
+  };
+}
+const flips = ['fd', 'fh', 'fm', 'fs'].map(makeFlip);
 const target = new Date(C.countdownTo).getTime();
-const arc = (id, part) => $(id).setAttribute('stroke-dasharray', `${clamp(part) * 100} 100`);
 function tick() {
   const left = Math.floor((target - Date.now()) / 1000);
   if (left <= 0) {
@@ -181,9 +225,10 @@ function tick() {
     clearInterval(clock);
     return;
   }
-  const d = Math.floor(left / 86400), h = Math.floor(left / 3600) % 24, m = Math.floor(left / 60) % 60, s = left % 60;
-  $('d').textContent = d; $('h').textContent = h; $('m').textContent = m; $('s').textContent = s;
-  arc('rd', d / 30); arc('rh', h / 24); arc('rm', m / 60); arc('rs', s / 60);
+  const parts = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
+  parts.forEach((v, i) => flips[i](v));
+  beads.forEach((b, i) => b.classList.toggle('lit', i <= 59 - parts[3]));
+  $('dial').setAttribute('aria-label', `${parts[0]} days, ${parts[1]} hours and ${parts[2]} minutes left`);
 }
 const clock = setInterval(tick, 1000);
 tick();
