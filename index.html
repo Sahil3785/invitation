@@ -4,139 +4,191 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aditya weds Preeti | 25 January 2027</title>
-<meta name="description" content="With the blessings of our elders, you are invited to the wedding of Aditya and Preeti on Monday, 25 January 2027.">
+<meta name="description" content="With the blessings of God and our ancestors, you are invited to the wedding of Aditya and Preeti on Monday, 25 January 2027.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0d3b3e">
+<meta name="theme-color" content="#2a0509">
 <meta property="og:title" content="Aditya weds Preeti">
-<meta property="og:description" content="Monday, 25 January 2027. Tap to open your invitation.">
+<meta property="og:description" content="Monday, 25 January 2027. Ring the temple bell to open your invitation.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Rozha+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Laila:wght@400;600&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
 :root{
-  --peacock:#0d3b3e; --deep:#082a2d; --ivory:#fff6e3;
-  --marigold:#f2a01e; --rani:#a8154f; --ink:#2b2320;
+  --night:#2a0509; --kumkum:#7d0e1c; --gold:#e9b44c; --glow:#ffe3a0;
+  --marigold:#f28c1b; --lotus:#ef6f8f; --ivory:#fff3d9; --ink:#3a1513;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font:400 1.08rem/1.65 Mukta,sans-serif;color:var(--ink);background:var(--ivory);overflow-x:hidden}
+body{font:400 1.08rem/1.7 Laila,serif;color:var(--ivory);background:var(--night);overflow-x:hidden}
 body.locked{overflow:hidden;height:100vh}
-h1,h2,h3{font-family:"Rozha One",serif;font-weight:400;line-height:1.12}
-h2{font-size:clamp(2rem,8vw,3rem);color:var(--rani);text-align:center;margin-bottom:2rem}
-section{padding:4.5rem 1.25rem}
-.wrap{max-width:680px;margin:auto}
+h1,h2,h3{font-family:"Yatra One",serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(2.1rem,8.5vw,3.2rem);text-align:center;color:var(--gold);margin-bottom:2rem}
+section{padding:5rem 1.25rem}
+.wrap{max-width:700px;margin:auto}
 .center{text-align:center}
 [hidden]{display:none!important}
+button{font-family:inherit}
 
-/* Doors */
+/* Temple doors */
 #doors{display:none;position:fixed;inset:0;z-index:20;overflow:hidden}
 .js #doors{display:block}
 .door{
-  position:absolute;top:0;bottom:0;width:50%;
-  background-color:var(--peacock);
-  background-image:
-    radial-gradient(circle at 50% 50%,transparent 11px,rgba(242,160,30,.45) 12px 13px,transparent 14px),
-    radial-gradient(circle at 50% 50%,rgba(242,160,30,.6) 3px,transparent 4px);
-  background-size:44px 44px;
-  box-shadow:inset 0 0 0 10px var(--deep),inset 0 0 0 13px var(--marigold);
-  transition:transform 1.7s cubic-bezier(.7,0,.2,1);
+  position:absolute;top:0;bottom:0;width:50%;overflow:hidden;
+  background:
+    radial-gradient(circle,var(--gold) 0 4px,#8a5a14 5px 6px,transparent 7px) 0 0/56px 56px,
+    linear-gradient(90deg,#4d0711,var(--kumkum),#4d0711);
+  box-shadow:inset 0 0 0 8px #3a060d,inset 0 0 0 12px var(--gold),inset 0 0 0 22px #5c0a15,inset 0 0 0 24px var(--gold);
+  transition:transform 2s cubic-bezier(.7,0,.2,1);
 }
 .door.l{left:0;transform-origin:left}
 .door.r{right:0;transform-origin:right}
-#doors.open .l{transform:perspective(1200px) rotateY(-105deg)}
-#doors.open .r{transform:perspective(1200px) rotateY(105deg)}
-#openBtn{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:230px;height:230px;border-radius:50%;cursor:pointer;
-  border:4px double var(--marigold);outline:10px solid var(--rani);
-  background:var(--ivory);color:var(--rani);font:600 1rem Mukta,sans-serif;
-  transition:opacity .4s;
+.door svg{position:absolute;top:50%;width:min(125vw,620px);transform:translate(-50%,-50%)}
+.door.l svg{left:100%}
+.door.r svg{left:0}
+#doors.open .l{transform:perspective(1300px) rotateY(-108deg)}
+#doors.open .r{transform:perspective(1300px) rotateY(108deg)}
+.entry{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;transition:opacity .5s;
 }
-#openBtn b{display:block;font:400 3.2rem/1.1 "Rozha One",serif}
-#openBtn:focus-visible{border-color:var(--ink)}
-#doors.open #openBtn{opacity:0}
+#doors.open .entry{opacity:0}
+#bell{
+  width:210px;height:210px;border-radius:50%;border:4px double var(--gold);cursor:pointer;
+  background:radial-gradient(circle,#a5182a,#3f0710);box-shadow:0 0 50px rgba(255,190,80,.55);
+}
+#bell svg{width:120px;transform-origin:50% 5%;animation:sway 3s ease-in-out infinite}
+#bell.ring svg{animation:sway .35s ease-in-out infinite}
+#bell:focus-visible{outline:4px solid var(--ivory);outline-offset:5px}
+.entry p{
+  padding:.45rem 1.2rem;margin:1.3rem;background:var(--night);border:1px solid var(--gold);
+  color:var(--glow);font-weight:600;border-radius:6px;
+}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
 
-/* Hero */
+/* Sanctum */
 .hero{
-  min-height:100vh;padding:0 1rem 4rem;color:var(--ink);
-  background:radial-gradient(circle at 50% 35%,#17595c,var(--deep));
+  position:relative;overflow:hidden;min-height:100vh;text-align:center;
+  background:radial-gradient(circle at 50% 270px,#d65a16 0,#8f1a1c 240px,#4b0812 480px,var(--night) 800px);
 }
+.rays{
+  position:absolute;left:50%;top:270px;width:1500px;height:1500px;margin:-750px 0 0 -750px;
+  background:repeating-conic-gradient(rgba(255,214,120,.24) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000,transparent 62%);mask:radial-gradient(circle,#000,transparent 62%);
+  animation:spin 110s linear infinite;
+}
+.hero>*:not(.rays){position:relative}
 .toran{display:block;width:100%;height:84px}
-.arch{
-  width:min(100%,430px);margin:1.5rem auto 0;padding:88px 1.4rem 2.6rem;text-align:center;
-  background:var(--ivory);border-radius:999px 999px 14px 14px;
-  border:3px solid var(--marigold);box-shadow:0 0 0 9px var(--rani),0 0 0 12px var(--marigold);
+.darshan{position:relative;width:min(88vw,360px);aspect-ratio:1;margin:.4rem auto 0}
+.darshan>svg{width:100%;height:100%;animation:spin 80s linear infinite}
+.deity{
+  position:absolute;inset:29%;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(circle,#fff6d8,#ffc65a 70%,#ef8f1c);border:3px solid var(--kumkum);
+  box-shadow:0 0 60px 18px rgba(255,205,100,.7);animation:breathe 4s ease-in-out infinite;
 }
-.ganesh{color:var(--rani);font-weight:600}
-.guest{margin-top:1rem;font-weight:600;overflow-wrap:anywhere}
-.blessing{margin:1rem auto;max-width:17rem;line-height:1.45}
-.arch h1{font-size:clamp(3rem,15vw,4.4rem);color:var(--rani)}
-.arch h1 span{display:block;font:400 1.2rem/1.6 Mukta,sans-serif;color:var(--ink)}
-.date{margin-top:1.2rem;font:400 1.4rem/1.3 "Rozha One",serif;color:var(--peacock)}
+.deity span{font:400 clamp(4rem,20vw,5.4rem)/1 "Yatra One",serif;color:#a30f20}
+.deity img{width:100%;height:100%;object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{box-shadow:0 0 85px 32px rgba(255,205,100,.85)}}
+.ganesh{font-size:1.2rem;font-weight:600;color:var(--glow)}
+.guest{margin-top:.8rem;padding:0 1rem;font-size:1.2rem;overflow-wrap:anywhere}
+.hero .blessing{max-width:21rem;margin:.8rem auto 1.2rem;padding:0 1rem}
+.hero h1{font-size:clamp(3.6rem,18vw,6.6rem);color:var(--gold);line-height:1}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero h1{
+    background:linear-gradient(100deg,#e9b44c 30%,#fffbe6 48%,#e9b44c 66%) 0 0/250% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    animation:shine 6s linear infinite;
+  }
+}
+@keyframes shine{from{background-position:125% 0}to{background-position:-125% 0}}
+.hero h1 span{display:block;font:400 1.4rem/2 Laila,serif}
+.date{margin:1.2rem 0 2rem;font:400 1.6rem/1.3 "Yatra One",serif}
+.skyline{display:block;width:100%;max-width:760px;margin:auto;overflow:visible}
 
 /* Countdown */
-.count{background:var(--marigold);padding:2rem 1rem;text-align:center}
-#timer{display:flex;justify-content:center;gap:clamp(1rem,6vw,3rem)}
-#timer b{display:block;font:400 clamp(2rem,10vw,3.4rem)/1 "Rozha One",serif;color:var(--deep)}
+.count{background:var(--marigold);color:var(--night);padding:2.4rem .8rem;text-align:center}
+.count h2{color:var(--night);font-size:1.7rem;margin-bottom:1.2rem}
+#timer{display:flex;justify-content:center;gap:clamp(.5rem,3vw,1.6rem)}
+#timer div{
+  width:clamp(70px,20vw,122px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:.86rem;line-height:1.25;color:var(--glow);
+  background:var(--kumkum);border:3px solid var(--glow);box-shadow:0 0 0 5px var(--kumkum);
+}
+#timer b{font:400 clamp(1.6rem,7vw,2.8rem)/1 "Yatra One",serif}
 
-/* Families */
-.person+.person{margin-top:2.6rem}
-.person h3{font-size:2.3rem;color:var(--peacock)}
-.shlok{max-width:32rem;margin:0 auto 2.5rem;font-style:italic}
+/* Prayers and families */
+.prayer{background:var(--ivory);color:var(--ink)}
+.prayer h2{color:var(--kumkum)}
+.mantra{font:400 clamp(1.25rem,5vw,1.7rem)/1.5 "Yatra One",serif;color:var(--kumkum)}
+.meaning{margin:.8rem auto 0;max-width:33rem}
+.mantra-block+.mantra-block{margin-top:2.8rem}
+.families{background:linear-gradient(var(--kumkum),var(--night))}
+.person h3{font-size:clamp(2.6rem,11vw,3.8rem);color:var(--glow);margin-bottom:.4rem}
+.knot{display:block;width:min(100%,360px);margin:2rem auto}
 
 /* Functions */
-.events{background:var(--peacock);color:var(--ivory)}
-.events h2,.route h2{color:var(--marigold)}
-.day{border-top:1px solid rgba(242,160,30,.5);padding:1.6rem 0}
-.day h3{color:var(--marigold);font-size:1.5rem;margin-bottom:.7rem}
-.day dl{display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;font-size:1.2rem}
-.day dd{font-weight:600;white-space:nowrap}
+.day{
+  display:grid;grid-template-columns:104px 1fr;gap:1.2rem;align-items:center;
+  padding:1.5rem 1.2rem;margin-bottom:1.6rem;color:var(--ink);background:var(--ivory);
+  border:3px solid var(--gold);outline:3px solid var(--kumkum);outline-offset:-10px;
+}
+.num{text-align:center;color:var(--kumkum);line-height:1.2;font-weight:600}
+.num b{display:block;font:400 4rem/1 "Yatra One",serif}
+.day dl{display:grid;gap:.7rem}
+.day dt{font:400 1.35rem/1.2 "Yatra One",serif}
+.day dd{margin:0}
 
 /* Baraat */
-.route{background:var(--deep);color:var(--ivory)}
-.stops{list-style:none;padding:0;border-left:3px dotted var(--marigold);margin-left:.6rem}
-.stops li{position:relative;padding:0 0 2.2rem 1.8rem}
+.route{background:var(--kumkum)}
+.stops{list-style:none;padding:0}
+.stops li{position:relative;padding:0 0 2.6rem 3rem}
+.stops li:first-child::after{content:"";position:absolute;left:12px;top:34px;bottom:0;border-left:4px dotted var(--gold)}
+.stops li::before{content:"";position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--marigold);border:5px solid var(--glow)}
 .stops li:last-child{padding-bottom:0}
-.stops li::before{content:"";position:absolute;left:-11px;top:.45rem;width:19px;height:19px;border-radius:50%;background:var(--marigold);border:4px solid var(--rani)}
-.stops h3{font-size:1.5rem}
+.stops h3{font-size:1.8rem;color:var(--glow)}
 .btn{
-  display:inline-block;margin:.8rem .4rem 0 0;padding:.7rem 1.3rem;border-radius:6px;
-  background:var(--marigold);color:var(--deep);font-weight:600;text-decoration:none;
+  display:inline-block;margin:1rem .3rem 0;padding:.75rem 1.4rem;border-radius:6px;
+  background:var(--gold);color:var(--night);font-weight:600;text-decoration:none;
 }
-.btn:focus-visible,#music:focus-visible{outline:3px solid var(--rani);outline-offset:3px}
+.stops .btn{margin-left:0}
+.btn:focus-visible,#music:focus-visible,.diya:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-/* Note */
+/* Diyas */
+.lamps{text-align:center;background:radial-gradient(circle at 50% 60%,#5a0d14,var(--night) 70%)}
+#diyas{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;margin:2rem auto;max-width:620px}
+.diya{width:78px;padding:4px;border:0;background:none;cursor:pointer}
+.diya svg{display:block;width:100%;overflow:visible}
+.flame{opacity:0;transform-origin:30px 35px;transition:opacity .4s}
+.lit .flame{opacity:1;animation:flicker 1.3s ease-in-out infinite alternate;filter:drop-shadow(0 0 9px #ffb43c)}
+@keyframes flicker{0%{transform:scale(1) rotate(-3deg)}50%{transform:scale(.93,1.1) rotate(2deg)}100%{transform:scale(1.05,.95)}}
+#wish{min-height:3.6em;font-size:1.2rem;color:var(--glow)}
+
+/* Note and closing */
+.child{background:var(--marigold)}
 .note{
-  max-width:440px;margin:auto;padding:2.2rem 1.6rem;text-align:center;
-  background:#ffd978;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(43,35,32,.2);
+  max-width:450px;margin:auto;padding:2.2rem 1.6rem;text-align:center;color:var(--ink);
+  background:#fff0bd;transform:rotate(-2deg);box-shadow:0 12px 26px rgba(58,21,19,.35);
 }
-.note p{font:400 1.45rem/1.4 "Rozha One",serif;color:var(--rani)}
+.note p{font:400 1.45rem/1.45 "Yatra One",serif;color:var(--kumkum)}
 .note footer{margin-top:1rem;font-weight:600}
-
-/* Closing */
-.names{font-size:1.15rem}
-.host{margin-top:2.2rem}
-.host h3{font-size:1.7rem;color:var(--peacock)}
-.end{background:var(--rani);color:var(--ivory);text-align:center}
-.end h2{color:var(--ivory);margin-bottom:.6rem}
+.host{margin-top:2.4rem}
+.host h3{font-size:2rem;color:var(--kumkum)}
+.end{text-align:center;padding-bottom:7rem}
+.end h2{margin-bottom:.6rem}
 
 #music{
   position:fixed;right:14px;bottom:14px;z-index:15;padding:.6rem 1rem;border-radius:99px;
-  border:2px solid var(--marigold);background:var(--deep);color:var(--ivory);
-  font:600 .95rem Mukta,sans-serif;cursor:pointer;
+  border:2px solid var(--gold);background:var(--night);color:var(--ivory);font-weight:600;cursor:pointer;
 }
 .petal{
-  position:fixed;top:-30px;z-index:10;width:13px;height:17px;pointer-events:none;
-  background:var(--marigold);border-radius:80% 10% 80% 20%;animation:fall linear forwards;
+  position:fixed;top:-30px;z-index:10;width:14px;height:18px;pointer-events:none;
+  border-radius:80% 10% 80% 20%;animation:fall linear both;
 }
-.petal:nth-of-type(odd){background:#d9346f}
-@keyframes fall{to{transform:translate(70px,110vh) rotate(620deg)}}
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+@keyframes fall{to{transform:translate(80px,112vh) rotate(680deg)}}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
 .js .reveal.show{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .door,.js .reveal{transition:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
   .petal{display:none}
 }
 </style>
@@ -145,57 +197,114 @@ section{padding:4.5rem 1.25rem}
 <body>
 
 <div id="doors">
-  <div class="door l"></div><div class="door r"></div>
-  <button id="openBtn" type="button"><b>A &amp; P</b>Tap to open</button>
+  <div class="door l"><svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg></div>
+  <div class="door r"><svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg></div>
+  <div class="entry">
+    <p>॥ Shri Ganeshaya Namah ॥</p>
+    <button id="bell" type="button" aria-label="Ring the bell to enter">
+      <svg viewBox="0 0 120 130" aria-hidden="true">
+        <path d="M60 0v20" stroke="#ffe3a0" stroke-width="5"/>
+        <circle cx="60" cy="23" r="8" fill="none" stroke="#ffe3a0" stroke-width="5"/>
+        <circle cx="60" cy="112" r="10" fill="#b9771d"/>
+        <path d="M60 30C34 32 32 60 28 80 26 92 18 96 14 104H106C102 96 94 92 92 80 88 60 86 32 60 30Z" fill="#e9b44c"/>
+        <path d="M46 42C38 54 38 74 34 90" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/>
+        <path d="M29 78H91M14 104H106" stroke="#8a5a14" stroke-width="4"/>
+      </svg>
+    </button>
+    <p>Ring the bell to enter</p>
+  </div>
 </div>
 
 <main id="site">
   <header class="hero">
+    <div class="rays"></div>
     <svg class="toran" aria-hidden="true">
       <defs>
         <pattern id="garland" width="120" height="84" patternUnits="userSpaceOnUse">
-          <g fill="#f2a01e">
+          <g fill="#ffb52e">
             <circle cx="0" cy="8" r="10"/><circle cx="15" cy="22" r="9"/>
             <circle cx="45" cy="39" r="9"/><circle cx="75" cy="39" r="9"/>
             <circle cx="105" cy="22" r="9"/><circle cx="120" cy="8" r="10"/>
           </g>
-          <g fill="#e4611b">
+          <g fill="#f0641a">
             <circle cx="29" cy="32" r="9"/><circle cx="60" cy="42" r="10"/><circle cx="91" cy="32" r="9"/>
           </g>
-          <path d="M60 50q11 15 0 32q-11-17 0-32z" fill="#6fa34a"/>
-          <path d="M0 18q11 15 0 32zM120 18q-11 15 0 32z" fill="#6fa34a"/>
+          <path d="M60 50q11 15 0 32q-11-17 0-32zM0 18q11 15 0 32zM120 18q-11 15 0 32z" fill="#7fb04a"/>
         </pattern>
       </defs>
       <rect width="100%" height="84" fill="url(#garland)"/>
     </svg>
-    <div class="arch">
-      <p class="ganesh">॥ Shri Ganeshaya Namah ॥</p>
-      <p class="guest" id="guest" hidden></p>
-      <p class="blessing">With the infinite grace of God and the blessings of our ancestors</p>
-      <h1>Aditya <span>weds</span> Preeti</h1>
-      <p class="date">Monday, 25 January 2027</p>
+
+    <div class="darshan">
+      <svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+      <div class="deity" id="deity"><span role="img" aria-label="Om">ॐ</span></div>
     </div>
+
+    <p class="ganesh">॥ Shri Ganeshaya Namah ॥</p>
+    <p class="guest" id="guest" hidden></p>
+    <p class="blessing">With the infinite grace of God and the blessings of our ancestors, we invite you to the wedding of</p>
+    <h1>Aditya <span>weds</span> Preeti</h1>
+    <p class="date">Monday, 25 January 2027</p>
+
+    <svg class="skyline" viewBox="0 0 600 215" aria-hidden="true">
+      <defs>
+        <symbol id="shikhara" viewBox="0 0 120 240">
+          <path d="M60 2V34" stroke="#e9b44c" stroke-width="2"/>
+          <path d="M60 2L88 10 60 18Z" fill="#f28c1b"/>
+          <circle cx="60" cy="28" r="6" fill="#e9b44c"/>
+          <ellipse cx="60" cy="39" rx="18" ry="6" fill="#e9b44c"/>
+          <path d="M8 240V172C22 124 40 76 50 44H70C80 76 98 124 112 172V240Z" fill="#1c0306" stroke="#e9b44c" stroke-width="2"/>
+          <path d="M43 68H77M34 94H86M25 122H95M16 150H104M8 174H112M60 46V172M50 46Q40 110 30 172M70 46Q80 110 90 172" fill="none" stroke="#a8702a" stroke-width="1.5"/>
+          <path d="M42 240V206Q42 188 60 182 78 188 78 206V240Z" fill="#ffb43c"/>
+        </symbol>
+      </defs>
+      <use href="#shikhara" x="20" y="105" width="55" height="110"/>
+      <use href="#shikhara" x="525" y="105" width="55" height="110"/>
+      <use href="#shikhara" x="95" y="65" width="75" height="150"/>
+      <use href="#shikhara" x="430" y="65" width="75" height="150"/>
+      <use href="#shikhara" x="175" y="35" width="90" height="180"/>
+      <use href="#shikhara" x="335" y="35" width="90" height="180"/>
+      <use href="#shikhara" x="246" y="0" width="108" height="215"/>
+    </svg>
   </header>
 
   <div class="count">
+    <h2 id="countTitle">Until the baraat departs</h2>
     <div id="timer">
       <div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div>
       <div><b id="m">0</b>minutes</div><div><b id="s">0</b>seconds</div>
     </div>
-    <p id="begun" hidden>The celebrations have begun!</p>
   </div>
 
-  <section>
-    <div class="wrap center reveal">
-      <h2>The Families</h2>
-      <p class="shlok">May Lord Vishnu, Garudadhwaja, the lotus-eyed Hari, bring auspiciousness to all.</p>
-      <div class="person">
+  <section class="prayer">
+    <div class="wrap center">
+      <h2>We Begin with Prayer</h2>
+      <div class="mantra-block reveal">
+        <p class="mantra">Mangalam Bhagwan Vishnuh, Mangalam Garudadhwajah<br>Mangalam Pundarikakshah, Mangalayatano Harih</p>
+        <p class="meaning">May Lord Vishnu, Garudadhwaja, the lotus-eyed Hari, bring auspiciousness to all.</p>
+      </div>
+      <div class="mantra-block reveal">
+        <p class="mantra">Riddhi Siddhi sahit padharo, Gauriputra Ganesh<br>Sakutumb sab dev padharo, Brahma, Vishnu, Mahesh</p>
+        <p class="meaning">Come with Riddhi and Siddhi, O Ganesh, son of Gauri. Come with your families, all you gods, Brahma, Vishnu and Mahesh.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="families">
+    <div class="wrap center">
+      <h2>Two Families, One Bond</h2>
+      <div class="person reveal">
         <h3>Aditya</h3>
         <p>Grandson of Late Smt. Murti Devi and Shri Amar Singh Swami</p>
         <p>Son of Smt. Sapna and Shri Shiv Kumar Swami</p>
         <p>Village Mundi (Nangal), District Rewari, Haryana</p>
       </div>
-      <div class="person">
+      <svg class="knot" viewBox="0 0 300 70" fill="none" stroke-width="7" stroke-linecap="round" aria-hidden="true">
+        <path d="M5 35C80-15 110 85 150 35S230-15 295 35" stroke="#ef6f8f"/>
+        <path d="M5 35C80 85 110-15 150 35S230 85 295 35" stroke="#f2a93b"/>
+        <circle cx="150" cy="35" r="13" fill="#e9b44c" stroke="#fff3d9" stroke-width="3"/>
+      </svg>
+      <div class="person reveal">
         <h3>Preeti</h3>
         <p>Daughter of Smt. Babita and Shri Manoj Swami</p>
         <p>Najafgarh, New Delhi-43</p>
@@ -203,26 +312,26 @@ section{padding:4.5rem 1.25rem}
     </div>
   </section>
 
-  <section class="events">
+  <section>
     <div class="wrap">
       <h2>Wedding Functions</h2>
       <div class="day reveal">
-        <h3>Saturday, 23 January</h3>
+        <div class="num">Saturday<b>23</b>January</div>
         <dl>
-          <dt>Preetibhoj (feast)</dt><dd>11:00 AM</dd>
-          <dt>Bhaat</dt><dd>2:00 PM</dd>
-          <dt>Lagan</dt><dd>4:00 PM</dd>
+          <div><dt>Preetibhoj (feast)</dt><dd>11:00 AM</dd></div>
+          <div><dt>Bhaat</dt><dd>2:00 PM</dd></div>
+          <div><dt>Lagan</dt><dd>4:00 PM</dd></div>
         </dl>
       </div>
       <div class="day reveal">
-        <h3>Sunday, 24 January</h3>
-        <dl><dt>Chaak</dt><dd>2:00 PM</dd></dl>
+        <div class="num">Sunday<b>24</b>January</div>
+        <dl><div><dt>Chaak</dt><dd>2:00 PM</dd></div></dl>
       </div>
       <div class="day reveal">
-        <h3>Monday, 25 January</h3>
+        <div class="num">Monday<b>25</b>January</div>
         <dl>
-          <dt>Ghudchadhi</dt><dd>12:00 noon</dd>
-          <dt>Baraat departure</dt><dd>4:00 PM</dd>
+          <div><dt>Ghudchadhi</dt><dd>12:00 noon</dd></div>
+          <div><dt>Baraat departure</dt><dd>4:00 PM</dd></div>
         </dl>
       </div>
     </div>
@@ -247,17 +356,24 @@ section{padding:4.5rem 1.25rem}
     </div>
   </section>
 
-  <section>
+  <section class="lamps">
+    <h2>Light Seven Diyas</h2>
+    <p>One for each phera. Tap each diya to bless the couple.</p>
+    <div id="diyas"></div>
+    <p id="wish" aria-live="polite"></p>
+  </section>
+
+  <section class="child">
     <blockquote class="note">
       <p>Old times are gone, it's the age of WhatsApp and Facebook! Forget them for a while and do come to my bhaiya's wedding, pleaj pleaj!</p>
       <footer>Aarav Swami</footer>
     </blockquote>
   </section>
 
-  <section style="padding-top:1rem">
+  <section class="prayer">
     <div class="wrap center reveal">
       <h2>Awaiting Your Presence</h2>
-      <p class="names">Shri Nihal, Shri Mahavir (SI HP), Ravidutt (Teacher), Vikas, Mahesh, Ayush, Anish<br>and the entire Swami family</p>
+      <p>Shri Nihal, Shri Mahavir (SI HP), Ravidutt (Teacher), Vikas, Mahesh, Ayush, Anish<br>and the entire Swami family</p>
       <div class="host">
         <p>With regards</p>
         <h3>Shri Amar Singh Swami</h3>
@@ -268,7 +384,7 @@ section{padding:4.5rem 1.25rem}
   </section>
 
   <section class="end">
-    <h2>See you at the wedding</h2>
+    <h2>Come, Bless the Couple</h2>
     <p>Your presence and blessings will complete our joy.</p>
     <a class="btn" id="calendar" target="_blank" rel="noopener">Add to Google Calendar</a>
     <a class="btn" id="share" target="_blank" rel="noopener">Share on WhatsApp</a>
@@ -280,45 +396,85 @@ section{padding:4.5rem 1.25rem}
 
 <script>
 /* ===== EDIT HERE ===== */
-const HOME_MAP  = "";   // paste Google Maps link for Village Mundi
-const VENUE_MAP = "";   // paste Google Maps link for Afariyas Farm
-const SONG      = "";   // e.g. "song.mp3", kept beside index.html
+const GANESH_IMAGE = "";  // e.g. "ganesh.jpg" (square photo), replaces the Om
+const SONG         = "";  // e.g. "song.mp3"
+const HOME_MAP     = "";  // Google Maps link for Village Mundi
+const VENUE_MAP    = "";  // Google Maps link for Afariyas Farm
 /* ===================== */
 
 const $ = id => document.getElementById(id);
 const site = $('site'), doors = $('doors'), song = $('song'), music = $('music');
 
-document.body.classList.add('locked');
-site.inert = true;
+/* Mandala */
+function ring(n, r, len, w, fill) {
+  const d = `M0 ${-r}C${w} ${-r - len * .3} ${w * .7} ${-r - len * .75} 0 ${-r - len}C${-w * .7} ${-r - len * .75} ${-w} ${-r - len * .3} 0 ${-r}Z`;
+  return Array.from({ length: n }, (_, i) =>
+    `<path d="${d}" transform="rotate(${i * 360 / n})" fill="${fill}" stroke="#ffe3a0" stroke-width="1.3"/>`).join('');
+}
+function dots(n, r, size) {
+  return Array.from({ length: n }, (_, i) =>
+    `<circle cy="${-r}" r="${size}" transform="rotate(${i * 360 / n})" fill="#ffe3a0"/>`).join('');
+}
+const art = ring(24, 138, 50, 17, '#a5182a') + dots(24, 193, 3) +
+  '<circle r="142" fill="#5c0a15" stroke="#e9b44c" stroke-width="3"/>' +
+  ring(16, 98, 42, 20, '#f28c1b') + dots(32, 135, 2) +
+  '<circle r="103" fill="#7d0e1c" stroke="#e9b44c" stroke-width="3"/>' +
+  ring(12, 62, 38, 19, '#ef6f8f') +
+  '<circle r="66" fill="#5c0a15" stroke="#e9b44c" stroke-width="3"/>';
+document.querySelectorAll('.mandala').forEach(el => { el.innerHTML = art; });
 
-[['homeMap', HOME_MAP], ['venueMap', VENUE_MAP]].forEach(([id, url]) => {
-  if (url) { $(id).href = url; $(id).hidden = false; }
-});
-
-const guest = new URLSearchParams(location.search).get('to');
-if (guest) {
-  $('guest').textContent = 'Dear ' + guest.slice(0, 60) + ',';
-  $('guest').hidden = false;
+/* Bell sound, made in the browser */
+let audio;
+function chime(freq, volume, length) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  audio = audio || new AC();
+  audio.resume();
+  const now = audio.currentTime;
+  [[1, 1], [2, .55], [2.76, .35], [5.4, .15]].forEach(([ratio, level]) => {
+    const osc = audio.createOscillator(), gain = audio.createGain();
+    osc.frequency.value = freq * ratio;
+    gain.gain.setValueAtTime(volume * level, now);
+    gain.gain.exponentialRampToValueAtTime(.0001, now + length / Math.sqrt(ratio));
+    osc.connect(gain).connect(audio.destination);
+    osc.start(now);
+    osc.stop(now + length);
+  });
 }
 
-$('openBtn').addEventListener('click', () => {
-  doors.classList.add('open');
-  document.body.classList.remove('locked');
-  site.inert = false;
-  setTimeout(() => doors.remove(), 1800);
-  for (let i = 0; i < 30; i++) {
+/* Flower shower */
+function shower(count) {
+  const colors = ['#ffb52e', '#f0641a', '#ef6f8f', '#d3203f'];
+  for (let i = 0; i < count; i++) {
     const p = document.createElement('i');
     p.className = 'petal';
+    p.style.background = colors[i % 4];
     p.style.left = Math.random() * 95 + 'vw';
-    p.style.animationDuration = 5 + Math.random() * 5 + 's';
-    p.style.animationDelay = Math.random() * 5 + 's';
+    p.style.animationDuration = 4 + Math.random() * 5 + 's';
+    p.style.animationDelay = Math.random() * 4 + 's';
     p.addEventListener('animationend', () => p.remove());
     document.body.append(p);
   }
+}
+
+/* Entry */
+document.body.classList.add('locked');
+site.inert = true;
+$('bell').addEventListener('click', () => {
+  $('bell').classList.add('ring');
+  chime(620, .25, 4);
+  setTimeout(() => chime(620, .18, 4), 550);
   if (SONG) {
     song.src = SONG;
     song.play().then(() => { music.hidden = false; }).catch(() => {});
   }
+  setTimeout(() => {
+    doors.classList.add('open');
+    document.body.classList.remove('locked');
+    site.inert = false;
+    shower(40);
+    setTimeout(() => doors.remove(), 2100);
+  }, 1000);
 }, { once: true });
 
 music.addEventListener('click', () => {
@@ -326,23 +482,21 @@ music.addEventListener('click', () => {
   else { song.pause(); music.textContent = 'Play music'; }
 });
 
-const target = new Date('2027-01-25T16:00:00+05:30').getTime();
-function tick() {
-  const left = Math.floor((target - Date.now()) / 1000);
-  if (left <= 0) {
-    $('timer').hidden = true;
-    $('begun').hidden = false;
-    clearInterval(clock);
-    return;
-  }
-  $('d').textContent = Math.floor(left / 86400);
-  $('h').textContent = Math.floor(left / 3600) % 24;
-  $('m').textContent = Math.floor(left / 60) % 60;
-  $('s').textContent = left % 60;
+/* Personal details and links */
+if (GANESH_IMAGE) {
+  const img = new Image();
+  img.alt = 'Lord Ganesh';
+  img.onload = () => $('deity').replaceChildren(img);
+  img.src = GANESH_IMAGE;
 }
-const clock = setInterval(tick, 1000);
-tick();
-
+[['homeMap', HOME_MAP], ['venueMap', VENUE_MAP]].forEach(([id, url]) => {
+  if (url) { $(id).href = url; $(id).hidden = false; }
+});
+const guest = new URLSearchParams(location.search).get('to');
+if (guest) {
+  $('guest').textContent = 'Dear ' + guest.slice(0, 60) + ',';
+  $('guest').hidden = false;
+}
 $('calendar').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
   action: 'TEMPLATE',
   text: 'Aditya weds Preeti',
@@ -355,6 +509,54 @@ $('share').href = 'https://wa.me/?text=' + encodeURIComponent(
   location.origin + location.pathname
 );
 
+/* Seven diyas, one note of the scale each */
+const notes = [262, 294, 330, 349, 392, 440, 494];
+let lit = 0;
+notes.forEach((note, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'diya';
+  b.setAttribute('aria-label', 'Light diya ' + (i + 1));
+  b.innerHTML = `<svg viewBox="0 0 60 60" aria-hidden="true">
+    <path d="M4 38Q10 58 30 58T56 38Z" fill="#c5602a"/>
+    <ellipse cx="30" cy="38" rx="26" ry="5" fill="#e9b44c"/>
+    <path d="M30 38v-5" stroke="#fff3d9" stroke-width="3"/>
+    <g class="flame"><path d="M30 6Q44 24 30 36 16 24 30 6Z" fill="#ff9d1e"/><path d="M30 17Q37 27 30 34 23 27 30 17Z" fill="#fff2b0"/></g>
+  </svg>`;
+  b.addEventListener('click', () => {
+    b.classList.add('lit');
+    b.setAttribute('aria-label', 'Diya ' + (i + 1) + ' is lit');
+    chime(note, .18, 2);
+    lit++;
+    if (lit === 7) {
+      $('wish').textContent = 'All seven are lit. May their life together always be full of light.';
+      shower(60);
+    } else {
+      $('wish').textContent = lit + ' of 7 lit';
+    }
+  }, { once: true });
+  $('diyas').append(b);
+});
+
+/* Countdown */
+const target = new Date('2027-01-25T16:00:00+05:30').getTime();
+function tick() {
+  const left = Math.floor((target - Date.now()) / 1000);
+  if (left <= 0) {
+    $('timer').hidden = true;
+    $('countTitle').textContent = 'The baraat is on its way!';
+    clearInterval(clock);
+    return;
+  }
+  $('d').textContent = Math.floor(left / 86400);
+  $('h').textContent = Math.floor(left / 3600) % 24;
+  $('m').textContent = Math.floor(left / 60) % 60;
+  $('s').textContent = left % 60;
+}
+const clock = setInterval(tick, 1000);
+tick();
+
+/* Reveal on scroll */
 const items = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(entries => entries.forEach(e => {
