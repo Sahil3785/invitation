@@ -40,3 +40,13 @@
 .card-date span{padding:.35rem 0;border-block:1px solid #e9b44c;font-size:clamp(1.05rem,4.6vw,1.5rem);text-transform:uppercase}
 .card-date b{font:400 clamp(3.8rem,16vw,5.6rem)/.9 var(--serif);color:#fff1cf}
 .card-year{font-size:1.5rem;color:#ffdc9c}
+
+/* Shorter scroll from the RSVP to the seven pheras */
+.night{padding-top:14vh;padding-bottom:14vh}
+#rsvp{padding-bottom:4vh}
+#pheras{height:400vh;margin-top:0}
+
+/* Music button */
+#dock #tune{min-width:44px;font-size:1.25rem;line-height:1;color:var(--marigold)}
+#dock #tune[aria-pressed=false]{color:#a79fb8;text-decoration:line-through}
+@media(max-width:480px){#dock a,#dock button{padding:.55rem .75rem}}
