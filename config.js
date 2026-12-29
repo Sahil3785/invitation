@@ -8,31 +8,30 @@ export default {
   countdownTo: '2027-01-25T16:00:00+05:30',
   countdownTitle: 'Until the baraat departs',
   invitation: 'With the infinite grace of God and the blessings of our ancestors, the Swami family invites you to share our joy.',
-  nightLine: 'Dusk settles, the diyas are lit, and only you are awaited.',
   music: '',        // 'song.mp3'
 
-  prayers: [
-    ['Mangalam Bhagwan Vishnuh, Mangalam Garudadhwajah, Mangalam Pundarikakshah, Mangalayatano Harih',
-     'May Lord Vishnu, Garudadhwaja, the lotus-eyed Hari, bring auspiciousness to all.'],
-    ['Riddhi Siddhi sahit padharo, Gauriputra Ganesh. Sakutumb sab dev padharo, Brahma, Vishnu, Mahesh',
-     'Come with Riddhi and Siddhi, O Ganesh, son of Gauri. Come with your families, all you gods, Brahma, Vishnu and Mahesh.']
+  // One line of the mantra per entry
+  mantra: [
+    'मंगलम् भगवान् विष्णुः',
+    'मंगलम् गरुडध्वजः ।',
+    'मंगलम् पुण्डरीकाक्षः',
+    'मंगलायतनो हरिः ॥'
   ],
 
   days: [
     { day: 'Saturday', date: '23', events: [
-      ['11:00 AM', 'Preetibhoj', 'A festive meal with family and friends.'],
-      ['2:00 PM', 'Bhaat', "The maternal uncle's family brings gifts and blessings."],
-      ['4:00 PM', 'Lagan', 'The lagan is received with prayers and blessings.']
+      ['11:00 AM', 'Prati Bhoj'],
+      ['2:00 PM', 'Bhaat'],
+      ['4:00 PM', 'Lagan']
     ] },
     { day: 'Sunday', date: '24', events: [
-      ['2:00 PM', 'Chaak', "The potter's wheel is worshipped with traditional songs."]
+      ['2:00 PM', 'Chaak']
     ] },
     { day: 'Monday', date: '25', events: [
-      ['12:00 noon', 'Ghudchadhi', 'The groom mounts the decorated mare.'],
-      ['4:00 PM', 'Baraat departs', 'The procession sets out for Afariyas Farm.']
+      ['12:00 noon', 'Ghudchadhi'],
+      ['4:00 PM', 'Departure of Baraat']
     ] }
   ],
-  functionsPlace: HOME,
 
   families: [
     { name: 'Aditya', lines: ['Grandson of Late Smt. Murti Devi and Shri Amar Singh Swami', 'Son of Smt. Sapna and Shri Shiv Kumar Swami', HOME] },
@@ -52,11 +51,13 @@ export default {
     'To remain friends for life'
   ],
 
-  childNote: "Old times are gone, it's the age of WhatsApp and Facebook! Forget them for a while and do come to my bhaiya's wedding, pleaj pleaj!",
-  childName: 'Aarav Swami',
   waiting: 'Awaiting you: Shri Nihal, Shri Mahavir (SI HP), Ravidutt (Teacher), Vikas, Mahesh, Ayush, Anish and the entire Swami family',
   host: 'Shri Amar Singh Swami',
-  hostNote: 'and all relatives and friends. Swami Sweet and Restaurant (Dholu)',
+  hostLines: [
+    'and all relatives and friends',
+    'Swami Sweets and Restaurant (SSR)',
+    'Radiant Infratel Pvt. Ltd.'
+  ],
   closing: 'Your presence and blessings will complete our joy.',
 
   supabaseUrl: '',  // 'https://xxxx.supabase.co'
