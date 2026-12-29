@@ -33,13 +33,22 @@ export default {
     ] }
   ],
 
+  // Invitation section, worded as on the printed card
+  cardHost: 'Late Smt. Murti Devi W/o Sh. Amar Singh Swami',
+  cardRequest: 'cordially request the pleasure of your company on the auspicious occasion of the',
+  cardTitle: 'Wedding Ceremony',
+  cardRelation: 'of their beloved Grand Son',
+  cardMonth: 'January',
+  cardDay: '25',
+  cardWeekday: 'Monday',
+  cardYear: '2027',
   families: [
-    { name: 'Aditya', lines: ['Grandson of Late Smt. Murti Devi and Shri Amar Singh Swami', 'Son of Smt. Sapna and Shri Shiv Kumar Swami', HOME] },
-    { name: 'Preeti', lines: ['Daughter of Smt. Babita and Shri Manoj Swami', 'Najafgarh, New Delhi-43'] }
+    { name: 'Aditya', lines: ['(S/o Smt. Sapna & Sh. Shiv Kumar Swami)'] },
+    { name: 'Preeti', lines: ['(D/o Smt. Babita & Sh. Manoj Swami)', 'R/o Najafgarh, New Delhi-110043'] }
   ],
 
   from: { name: 'Our home', address: HOME, note: 'Monday, 25 January, 4:00 PM', map: '' },
-  to: { name: 'Afariyas Farm', address: 'IGL CNG Station, Village Paprawat, Najafgarh, New Delhi-43', note: 'The wedding venue', map: '' },
+  to: { name: 'Afariyas Farm', address: 'IGL CNG Station, Village Paprawat, Najafgarh, New Delhi-110043', note: 'The wedding venue', map: '' },
 
   vows: [
     'To nourish and care for one another',
