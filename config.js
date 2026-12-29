@@ -8,7 +8,7 @@ export default {
   countdownTo: '2027-01-25T16:00:00+05:30',
   countdownTitle: 'Until the baraat departs',
   invitation: 'With the infinite grace of God and the blessings of our ancestors, the Swami family invites you to share our joy.',
-  music: '',        // 'song.mp3'
+  music: '',        // after uploading the file, write 'song.mp3' here
 
   // One line of the mantra per entry
   mantra: [
@@ -47,8 +47,18 @@ export default {
     { name: 'Preeti', lines: ['(D/o Smt. Babita & Sh. Manoj Swami)', 'R/o Najafgarh, New Delhi-110043'] }
   ],
 
-  from: { name: 'Our home', address: HOME, note: 'Monday, 25 January, 4:00 PM', map: '' },
-  to: { name: 'Afariyas Farm', address: 'IGL CNG Station, Village Paprawat, Najafgarh, New Delhi-110043', note: 'The wedding venue', map: '' },
+  from: {
+    name: 'Our home',
+    address: HOME,
+    note: 'Monday, 25 January, 4:00 PM',
+    map: 'https://maps.app.goo.gl/VoiiegfLz41cgA8H7?g_st=ic'
+  },
+  to: {
+    name: 'Afariyas Farm',
+    address: 'IGL CNG Station, Village Paprawat, Najafgarh, New Delhi-110043',
+    note: 'The wedding venue',
+    map: 'https://maps.app.goo.gl/dE77eTEXuXUyUiK28?g_st=ic'
+  },
 
   vows: [
     'To nourish and care for one another',
