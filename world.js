@@ -10,7 +10,7 @@ const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t *
 const DOORWAY = [[521,1314],[550,1332],[585,1338],[625,1328],[655,1310],[678,1290],[702,1290],[698,1352],[698,1376],[753,1376],[753,1352],[749,1290],[773,1290],[795,1310],[825,1328],[865,1338],[900,1332],[930,1314],[930,2035],[521,2035]];
 const ARCH = [[352,1265],[372,1215],[375,1150],[370,1060],[385,960],[415,925],[425,870],[480,830],[500,780],[555,745],[580,705],[670,690],[690,650],[750,615],[800,622],[838,640],[900,620],[945,628],[1040,645],[1085,690],[1140,690],[1150,720],[1195,760],[1200,860],[1235,890],[1232,960],[1212,1040],[1225,1090],[1258,1140],[1268,1200],[1283,1280],[1300,1330],[1300,2440],[680,2290],[700,2100],[560,2062],[345,2130],[325,2110],[325,1385]];
 
-function maskTexture(points) {
+function maskTexture(points, wrap) {
   const c = document.createElement('canvas');
   c.width = 724; c.height = 1288;
   const g = c.getContext('2d');
@@ -19,7 +19,7 @@ function maskTexture(points) {
   points.forEach(([x, y]) => g.lineTo(x / W * 724, y / H * 1288));
   g.fill();
   const t = new THREE.CanvasTexture(c);
-  t.wrapS = THREE.MirroredRepeatWrapping;
+  t.wrapS = wrap;
   return t;
 }
 
@@ -101,7 +101,7 @@ export async function create(canvas) {
   const loader = new THREE.TextureLoader();
   const [gateT, palT] = await Promise.all([loader.loadAsync('gate.jpg'), loader.loadAsync('palace.jpg')]);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias:devicePixelRatio < 2, powerPreference:'high-performance' });
-  renderer.setClearColor(0x0d0b22);
+  renderer.setClearColor(0x1c0a10);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   for (const t of [gateT, palT]) {
     t.wrapS = THREE.MirroredRepeatWrapping;
@@ -136,7 +136,7 @@ export async function create(canvas) {
   const gate = new THREE.Group();
   const wall = new THREE.Mesh(
     sculpt(new THREE.Vector3(0, 0, D), (f, y) => f > .839 ? 5.42 / -y : f < .135 ? 1 - (.135 - f) / .135 * .14 : 1),
-    photo(gateT, maskTexture(DOORWAY), 0, 1));
+    photo(gateT, maskTexture(DOORWAY, THREE.ClampToEdgeWrapping), 0, 1));
   wall.renderOrder = 8;
   const doorMat = photo(gateT, white, 0, 0);
   const leaf = (x0, hinge, side) => {
@@ -150,7 +150,7 @@ export async function create(canvas) {
     gate.add(pivot);
     return pivot;
   };
-  const left = leaf(521, -1.764, 1), right = leaf(725.5, 1.776, -1);
+  const left = leaf(521, -1.264, 1), right = leaf(725.5, 1.276, -1);
   const none = new THREE.MeshBasicMaterial({ visible:false });
   const stone = new THREE.ShaderMaterial({ side:THREE.BackSide, vertexShader:PASS,
     fragmentShader:`varying vec3 vW; void main(){ gl_FragColor=vec4(vec3(.24,.12,.05)*(1.15+vW.z*.28),1.); }` });
@@ -162,7 +162,7 @@ export async function create(canvas) {
 
   const frame = new THREE.Mesh(
     sculpt(new THREE.Vector3(0, -1.59, D), f => f > .86 ? 1 - (f - .86) / .14 * .4 : f < .2 ? 1 - (.2 - f) / .2 * .4 : 1),
-    photo(palT, maskTexture(ARCH), 1, 0));
+    photo(palT, maskTexture(ARCH, THREE.MirroredRepeatWrapping), 1, 0));
   frame.position.set(0, EYE + 1.59, FRAME_Z);
   frame.renderOrder = 5;
   scene.add(frame);
@@ -190,7 +190,7 @@ export async function create(canvas) {
     c=mix(mix(vec3(.17,.15,.25),vec3(.02,.02,.06),night),c,fr);
     c=mix(c,grade(skyCol(vec3(0.,0.,-1.)),0.),smoothstep(250.,1100.,dist));
     gl_FragColor=vec4(c,1.); }`));
-  water.position.set(0, WATER, FRAME_Z - 746);
+  water.position.set(0, WATER, -753.5);
   water.renderOrder = 1;
 
   const palace = new THREE.Mesh(new THREE.PlaneGeometry(41, 18), lakeMat(`void main(){ vec4 p=palace(vW.xy); gl_FragColor=vec4(grade(p.rgb,1.),p.a); }`, { transparent:true }));
@@ -238,25 +238,31 @@ export async function create(canvas) {
   scene.add(lanterns);
 
   /* Marigold petals around the camera */
-  const base = new THREE.PlaneGeometry(.17, .24, 2, 3), petalGeo = new THREE.InstancedBufferGeometry();
+  const base = new THREE.PlaneGeometry(.11, .15, 4, 6), petalGeo = new THREE.InstancedBufferGeometry();
   petalGeo.index = base.index;
   petalGeo.setAttribute('position', base.attributes.position);
-  petalGeo.setAttribute('seed', new THREE.InstancedBufferAttribute(new Float32Array(Array.from({ length:70 * 4 }, Math.random)), 4));
-  petalGeo.instanceCount = 70;
+  petalGeo.setAttribute('uv', base.attributes.uv);
+  petalGeo.setAttribute('seed', new THREE.InstancedBufferAttribute(new Float32Array(Array.from({ length:80 * 4 }, Math.random)), 4));
+  petalGeo.instanceCount = 80;
   const petalMat = new THREE.ShaderMaterial({ side:THREE.DoubleSide, uniforms:{ time:u.time, night:u.night },
-    vertexShader:`uniform float time; attribute vec4 seed; varying float vS,vN;
+    vertexShader:`uniform float time; attribute vec4 seed; varying float vS,vN; varying vec2 vUv;
       mat3 rx(float a){ float s=sin(a),c=cos(a); return mat3(1.,0.,0.,0.,c,s,0.,-s,c); }
       mat3 ry(float a){ float s=sin(a),c=cos(a); return mat3(c,0.,-s,0.,1.,0.,s,0.,c); }
-      void main(){ vS=seed.w; vec3 b=vec3(13.,12.,17.);
+      void main(){ vS=seed.w; vUv=uv; vec3 b=vec3(13.,12.,17.);
         vec3 w=seed.xyz*b+vec3(sin(time*.6+seed.w*30.)*.7,-time*(.45+seed.w*.5),cos(time*.5+seed.w*20.)*.5);
         w=mod(w-cameraPosition,b)-b*.5+cameraPosition;
-        vec3 p=position; p.x*=1.-abs(p.y)*2.6; p.z=p.y*p.y*4.+p.x*p.x*5.;
+        vec3 p=position; p.z=p.y*p.y*6.+p.x*p.x*9.;
         mat3 r=ry(time*(.7+seed.x)+seed.w*9.)*rx(time*(1.+seed.y)+seed.z*9.);
         vN=abs((r*vec3(0.,0.,1.)).z);
-        w+=r*p*smoothstep(1.,3.,distance(w,cameraPosition));
+        w+=r*p*(.7+seed.y*.6)*smoothstep(2.,4.5,distance(w,cameraPosition));
         gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`,
-    fragmentShader:`uniform float night; varying float vS,vN;
-      void main(){ vec3 c=mix(vec3(.95,.45,.05),vec3(1.,.72,.16),fract(vS*7.)); if(vS>.72) c=vec3(.72,.1,.2);
+    fragmentShader:`uniform float night; varying float vS,vN; varying vec2 vUv;
+      void main(){ vec2 q=vUv*2.-1.;
+        float edge=.95*sqrt(max(0.,1.-q.y*q.y))*(.7+.3*q.y);
+        if(abs(q.x)>edge) discard;
+        vec3 c=mix(vec3(.82,.28,.02),vec3(1.,.66,.12),vUv.y);
+        if(vS>.75) c=mix(vec3(.45,.03,.1),vec3(.86,.2,.3),vUv.y);
+        c*=.9+.1*sin(q.x*20.);
         gl_FragColor=vec4(c*(.45+.6*vN)*(1.-night*.55),1.); }` });
   const petals = new THREE.Mesh(petalGeo, petalMat);
   petals.frustumCulled = false;
@@ -296,8 +302,7 @@ export async function create(canvas) {
   add(new THREE.BoxGeometry(1.15, .04, 1.15), new THREE.MeshBasicMaterial({ color:0x3a0f04 }), 0, .92, 0);
   for (let i = 0; i < 5; i++) {
     const log = add(new THREE.CylinderGeometry(.07, .08, 1, 8), mat(0x3b2010, 1), 0, 1, 0);
-    log.rotation.set(Math.PI / 2 - .25, 0, i / 5 * Math.PI * 2, 'YXZ');
-    log.rotation.y = i / 5 * Math.PI * 2;
+    log.rotation.set(Math.PI / 2 - .25, i / 5 * Math.PI * 2, 0, 'YXZ');
   }
 
   const pillarGeo = new THREE.LatheGeometry([[.34,0],[.34,.25],[.24,.32],[.28,.5],[.17,.62],[.17,1.6],[.23,1.7],[.17,1.8],[.17,3.3],[.24,3.42],[.18,3.55],[.33,3.8],[.33,4]].map(p => new THREE.Vector2(...p)), 20);
@@ -412,6 +417,7 @@ export async function create(canvas) {
     camera.rotation.set(.082 * walk + now.after * .06 - now.py * .008, -now.px * .014, 0);
     u.night.value = smooth(.42, .95, j);
     gate.visible = z > -3.2;
+    petals.visible = k > .35;
     frame.visible = z > FRAME_Z - .5;
     sky.position.copy(camera.position);
     renderer.render(scene, camera);
@@ -422,5 +428,11 @@ export async function create(canvas) {
     point.set(.006, -1.92, 0).project(camera);
     return { x:(point.x * .5 + .5) * width, y:(-point.y * .5 + .5) * height };
   }
+
+  /* Prepare both scenes before the curtain lifts, so nothing stutters later */
+  renderer.initTexture(gateT);
+  renderer.initTexture(palT);
+  renderer.compile(scene, camera);
+  renderer.compile(hall, camera);
   return { render, seal };
 }
