@@ -6,189 +6,187 @@
 <title>Aditya weds Preeti | 25 January 2027</title>
 <meta name="description" content="With the blessings of God and our ancestors, you are invited to the wedding of Aditya and Preeti on Monday, 25 January 2027.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2a0509">
+<meta name="theme-color" content="#4a0a1a">
 <meta property="og:title" content="Aditya weds Preeti">
-<meta property="og:description" content="Monday, 25 January 2027. Ring the temple bell to open your invitation.">
+<meta property="og:description" content="Monday, 25 January 2027. Tap to open your royal invitation.">
 <meta property="og:type" content="website">
+<!-- WhatsApp preview photo: add preview.jpg, put your site address below, then remove the comment marks
+<meta property="og:image" content="https://YOUR-SITE.vercel.app/preview.jpg"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Laila:wght@400;600&family=Yatra+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Laila:wght@400;600&family=Rozha+One&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#2a0509; --kumkum:#7d0e1c; --gold:#e9b44c; --glow:#ffe3a0;
-  --marigold:#f28c1b; --lotus:#ef6f8f; --ivory:#fff3d9; --ink:#3a1513;
+  --ivory:#fff7e6; --sand:#f0d9ae; --gold:#c99a3f; --champagne:#f4dca0;
+  --red:#a01528; --maroon:#4a0a1a; --blue:#24386b; --ink:#38201c;
 }
 *{box-sizing:border-box;margin:0}
-body{font:400 1.08rem/1.7 Laila,serif;color:var(--ivory);background:var(--night);overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font:400 1.06rem/1.7 Laila,serif;color:var(--ink);background:var(--ivory);overflow-x:hidden}
 body.locked{overflow:hidden;height:100vh}
-h1,h2,h3{font-family:"Yatra One",serif;font-weight:400;line-height:1.15}
-h2{font-size:clamp(2.1rem,8.5vw,3.2rem);text-align:center;color:var(--gold);margin-bottom:2rem}
-section{padding:5rem 1.25rem}
-.wrap{max-width:700px;margin:auto}
+h1,h2,h3{font-family:"Rozha One",serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(2.1rem,8vw,3.4rem);text-align:center;color:var(--red);margin-bottom:2.2rem}
+section{position:relative;padding:6rem 1.2rem 5rem}
+/* Scalloped edge in the colour of the section above */
+section[data-edge]::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:22px;
+  background:radial-gradient(circle at 50% 0,var(--edge) 20px,var(--gold) 21px 22px,transparent 23px) 50% 0/44px 22px;
+}
+.wrap{max-width:1040px;margin:auto}
+.narrow{max-width:660px}
 .center{text-align:center}
+.dark{background:var(--maroon);color:var(--ivory)}
+.dark h2{color:var(--champagne)}
 [hidden]{display:none!important}
-button{font-family:inherit}
+svg{display:block}
+button,input,textarea,select{font:inherit}
+.btn{
+  display:inline-block;margin:1rem .3rem 0;padding:.75rem 1.5rem;border:0;border-radius:6px;cursor:pointer;
+  background:var(--champagne);color:var(--maroon);font-weight:600;text-decoration:none;
+  box-shadow:inset 0 0 0 2px var(--gold);transition:background .25s,transform .25s;
+}
+.btn:hover{background:#fff;transform:translateY(-2px)}
+:focus-visible{outline:3px solid #2f64c8;outline-offset:3px}
 
-/* Temple doors */
-#doors{display:none;position:fixed;inset:0;z-index:20;overflow:hidden}
-.js #doors{display:block}
-.door{
-  position:absolute;top:0;bottom:0;width:50%;overflow:hidden;
-  background:
-    radial-gradient(circle,var(--gold) 0 4px,#8a5a14 5px 6px,transparent 7px) 0 0/56px 56px,
-    linear-gradient(90deg,#4d0711,var(--kumkum),#4d0711);
-  box-shadow:inset 0 0 0 8px #3a060d,inset 0 0 0 12px var(--gold),inset 0 0 0 22px #5c0a15,inset 0 0 0 24px var(--gold);
-  transition:transform 2s cubic-bezier(.7,0,.2,1);
+/* Opening */
+#gate{display:none;position:fixed;inset:0;z-index:30;overflow:hidden;background:linear-gradient(#24386b,#a8475a 14%,#f3a95d 24%)}
+.js #gate{display:block}
+#scene{width:100%;height:100%;transform-origin:50% 62%;transition:transform 2.2s cubic-bezier(.6,0,.3,1) .9s}
+.leaf{transform-box:fill-box;transition:transform 1.5s cubic-bezier(.6,0,.3,1)}
+.leaf.l{transform-origin:0 50%}
+.leaf.r{transform-origin:100% 50%}
+#gate.open .leaf{transform:scaleX(.05)}
+#gate.open #scene{transform:scale(6)}
+#gate.open{opacity:0;transition:opacity .9s ease 2.1s}
+.plaque{
+  position:absolute;left:50%;top:60%;width:208px;padding:1.1rem .8rem 1.2rem;text-align:center;line-height:1.4;
+  transform:translate(-50%,-50%);background:var(--ivory);border:3px solid var(--gold);
+  outline:2px solid var(--red);outline-offset:-9px;border-radius:104px 104px 8px 8px;transition:opacity .4s;
 }
-.door.l{left:0;transform-origin:left}
-.door.r{right:0;transform-origin:right}
-.door svg{position:absolute;top:50%;width:min(125vw,620px);transform:translate(-50%,-50%)}
-.door.l svg{left:100%}
-.door.r svg{left:0}
-#doors.open .l{transform:perspective(1300px) rotateY(-108deg)}
-#doors.open .r{transform:perspective(1300px) rotateY(108deg)}
-.entry{
-  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;transition:opacity .5s;
-}
-#doors.open .entry{opacity:0}
-#bell{
-  width:210px;height:210px;border-radius:50%;border:4px double var(--gold);cursor:pointer;
-  background:radial-gradient(circle,#a5182a,#3f0710);box-shadow:0 0 50px rgba(255,190,80,.55);
-}
-#bell svg{width:120px;transform-origin:50% 5%;animation:sway 3s ease-in-out infinite}
-#bell.ring svg{animation:sway .35s ease-in-out infinite}
-#bell:focus-visible{outline:4px solid var(--ivory);outline-offset:5px}
-.entry p{
-  padding:.45rem 1.2rem;margin:1.3rem;background:var(--night);border:1px solid var(--gold);
-  color:var(--glow);font-weight:600;border-radius:6px;
-}
-@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.plaque p{font-size:.92rem}
+.plaque strong{display:block;font:400 1.75rem/1.1 "Rozha One",serif;color:var(--red);margin:.4rem 0 .7rem}
+.plaque .om{font:400 1.9rem/1.2 "Rozha One",serif;color:var(--red)}
+.plaque .to{font-weight:600;overflow-wrap:anywhere}
+#openBtn{padding:.55rem 1rem;border:0;border-radius:6px;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+#gate.open .plaque{opacity:0}
 
-/* Sanctum */
+/* Navigation */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--maroon);color:var(--champagne);border-bottom:2px solid var(--gold)}
+.bar{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:.4rem 1.1rem}
+.bar>a{font:400 1.35rem/1.6 "Rozha One",serif;color:inherit;text-decoration:none}
+#menuBtn{background:none;border:1px solid var(--gold);border-radius:6px;color:inherit;padding:.25rem .9rem;cursor:pointer}
+#menu{display:none;list-style:none;padding:0}
+#menu a{display:block;padding:.6rem .7rem;color:inherit;text-decoration:none}
+#menu a:hover{color:#fff}
+#menu.show{display:block;position:absolute;top:100%;left:0;right:0;background:var(--maroon);padding:.6rem 1rem 1rem;border-bottom:2px solid var(--gold)}
+@media(min-width:860px){
+  #menuBtn{display:none}
+  #menu,#menu.show{display:flex;position:static;padding:0;border:0}
+  #menu a{padding:.3rem .7rem}
+}
+
+/* Couple */
 .hero{
-  position:relative;overflow:hidden;min-height:100vh;text-align:center;
-  background:radial-gradient(circle at 50% 270px,#d65a16 0,#8f1a1c 240px,#4b0812 480px,var(--night) 800px);
+  position:relative;overflow:hidden;min-height:100vh;padding:5rem 1rem clamp(210px,34vw,390px);text-align:center;color:var(--ivory);
+  background:linear-gradient(#1b2850,#55244c 38%,#98324a 62%,#ec8445 84%,#fbd07c);
 }
-.rays{
-  position:absolute;left:50%;top:270px;width:1500px;height:1500px;margin:-750px 0 0 -750px;
-  background:repeating-conic-gradient(rgba(255,214,120,.24) 0 5deg,transparent 5deg 15deg);
-  -webkit-mask:radial-gradient(circle,#000,transparent 62%);mask:radial-gradient(circle,#000,transparent 62%);
-  animation:spin 110s linear infinite;
-}
-.hero>*:not(.rays){position:relative}
-.toran{display:block;width:100%;height:84px}
-.darshan{position:relative;width:min(88vw,360px);aspect-ratio:1;margin:.4rem auto 0}
-.darshan>svg{width:100%;height:100%;animation:spin 80s linear infinite}
-.deity{
-  position:absolute;inset:29%;border-radius:50%;display:grid;place-items:center;overflow:hidden;
-  background:radial-gradient(circle,#fff6d8,#ffc65a 70%,#ef8f1c);border:3px solid var(--kumkum);
-  box-shadow:0 0 60px 18px rgba(255,205,100,.7);animation:breathe 4s ease-in-out infinite;
-}
-.deity span{font:400 clamp(4rem,20vw,5.4rem)/1 "Yatra One",serif;color:#a30f20}
-.deity img{width:100%;height:100%;object-fit:cover}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes breathe{50%{box-shadow:0 0 85px 32px rgba(255,205,100,.85)}}
-.ganesh{font-size:1.2rem;font-weight:600;color:var(--glow)}
-.guest{margin-top:.8rem;padding:0 1rem;font-size:1.2rem;overflow-wrap:anywhere}
-.hero .blessing{max-width:21rem;margin:.8rem auto 1.2rem;padding:0 1rem}
-.hero h1{font-size:clamp(3.6rem,18vw,6.6rem);color:var(--gold);line-height:1}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .hero h1{
-    background:linear-gradient(100deg,#e9b44c 30%,#fffbe6 48%,#e9b44c 66%) 0 0/250% 100%;
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    animation:shine 6s linear infinite;
-  }
-}
-@keyframes shine{from{background-position:125% 0}to{background-position:-125% 0}}
-.hero h1 span{display:block;font:400 1.4rem/2 Laila,serif}
-.date{margin:1.2rem 0 2rem;font:400 1.6rem/1.3 "Yatra One",serif}
-.skyline{display:block;width:100%;max-width:760px;margin:auto;overflow:visible}
+.hero>div{position:relative;z-index:3}
+.sun{position:absolute;left:50%;bottom:12%;width:210px;height:210px;margin-left:-105px;border-radius:50%;background:#ffe19a;box-shadow:0 0 90px 40px rgba(255,205,110,.6)}
+.palace{position:absolute;left:50%;bottom:0;width:max(100%,760px);transform:translateX(-50%)}
+.palace.far{color:#8b2f4b;bottom:50px;width:max(82%,620px);z-index:1}
+.palace.near{color:#36091a;z-index:2}
+.deity{width:112px;height:112px;margin:0 auto 1rem;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(#fff6d6,#f3bd58);border:3px double var(--red);box-shadow:0 0 45px rgba(255,205,110,.7);font:400 4rem/1 "Rozha One",serif;color:var(--red)}
+.deity img,.frame img,.tile img{width:100%;height:100%;object-fit:cover}
+.hero p{max-width:27rem;margin:0 auto .6rem}
+.hero h1{font-size:clamp(3.5rem,16vw,7.5rem);line-height:.98;color:var(--champagne);margin:1.1rem 0;text-shadow:0 3px 18px rgba(30,5,20,.5)}
+.hero h1 small{display:block;font:400 1.3rem/1.9 Laila,serif;color:var(--ivory)}
+.hero .date{font:400 1.5rem/1.3 "Rozha One",serif}
 
-/* Countdown */
-.count{background:var(--marigold);color:var(--night);padding:2.4rem .8rem;text-align:center}
-.count h2{color:var(--night);font-size:1.7rem;margin-bottom:1.2rem}
+/* Prayer and countdown */
+.mantra{font:400 clamp(1.15rem,4.7vw,1.6rem)/1.5 "Rozha One",serif;color:var(--red)}
+.mantra+p{margin:.6rem 0 2.4rem}
 #timer{display:flex;justify-content:center;gap:clamp(.5rem,3vw,1.6rem)}
 #timer div{
-  width:clamp(70px,20vw,122px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;font-size:.86rem;line-height:1.25;color:var(--glow);
-  background:var(--kumkum);border:3px solid var(--glow);box-shadow:0 0 0 5px var(--kumkum);
+  width:clamp(70px,20vw,140px);padding:clamp(1.7rem,6vw,3rem) 0 1rem;text-align:center;font-size:.88rem;
+  background:var(--red);color:var(--ivory);border:3px solid var(--champagne);outline:2px solid var(--gold);outline-offset:3px;
+  border-radius:99px 99px 6px 6px;
 }
-#timer b{font:400 clamp(1.6rem,7vw,2.8rem)/1 "Yatra One",serif}
-
-/* Prayers and families */
-.prayer{background:var(--ivory);color:var(--ink)}
-.prayer h2{color:var(--kumkum)}
-.mantra{font:400 clamp(1.25rem,5vw,1.7rem)/1.5 "Yatra One",serif;color:var(--kumkum)}
-.meaning{margin:.8rem auto 0;max-width:33rem}
-.mantra-block+.mantra-block{margin-top:2.8rem}
-.families{background:linear-gradient(var(--kumkum),var(--night))}
-.person h3{font-size:clamp(2.6rem,11vw,3.8rem);color:var(--glow);margin-bottom:.4rem}
-.knot{display:block;width:min(100%,360px);margin:2rem auto}
+#timer b{display:block;font:400 clamp(1.8rem,8vw,3.4rem)/1.1 "Rozha One",serif;color:var(--champagne)}
 
 /* Functions */
-.day{
-  display:grid;grid-template-columns:104px 1fr;gap:1.2rem;align-items:center;
-  padding:1.5rem 1.2rem;margin-bottom:1.6rem;color:var(--ink);background:var(--ivory);
-  border:3px solid var(--gold);outline:3px solid var(--kumkum);outline-offset:-10px;
+#eventList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.8rem}
+.event{
+  background:var(--ivory);border:2px solid var(--gold);border-radius:170px 170px 8px 8px;padding:2rem 1.5rem 1.8rem;
+  text-align:center;box-shadow:inset 0 0 0 7px var(--ivory),inset 0 0 0 9px var(--red);
 }
-.num{text-align:center;color:var(--kumkum);line-height:1.2;font-weight:600}
-.num b{display:block;font:400 4rem/1 "Yatra One",serif}
-.day dl{display:grid;gap:.7rem}
-.day dt{font:400 1.35rem/1.2 "Yatra One",serif}
-.day dd{margin:0}
+.event svg{width:118px;margin:0 auto .8rem;transition:transform .5s}
+.event:hover svg{transform:translateY(-6px) scale(1.05)}
+.event h3{font-size:1.8rem;color:var(--red)}
+.event .when{font-weight:600;color:var(--blue);margin:.3rem 0}
+.event .where{margin-top:.6rem;font-size:.98rem}
 
-/* Baraat */
-.route{background:var(--kumkum)}
-.stops{list-style:none;padding:0}
-.stops li{position:relative;padding:0 0 2.6rem 3rem}
-.stops li:first-child::after{content:"";position:absolute;left:12px;top:34px;bottom:0;border-left:4px dotted var(--gold)}
-.stops li::before{content:"";position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--marigold);border:5px solid var(--glow)}
-.stops li:last-child{padding-bottom:0}
-.stops h3{font-size:1.8rem;color:var(--glow)}
-.btn{
-  display:inline-block;margin:1rem .3rem 0;padding:.75rem 1.4rem;border-radius:6px;
-  background:var(--gold);color:var(--night);font-weight:600;text-decoration:none;
+/* Families */
+.families{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:3.5rem}
+.frame{
+  position:relative;width:220px;height:280px;margin:0 auto 1.6rem;overflow:hidden;border-radius:110px 110px 8px 8px;
+  border:5px solid var(--gold);background:var(--red);box-shadow:0 0 0 5px var(--ivory),0 0 0 8px var(--red);
 }
-.stops .btn{margin-left:0}
-.btn:focus-visible,#music:focus-visible,.diya:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.frame b{position:absolute;inset:0;display:grid;place-items:center;font:400 4.6rem/1 "Rozha One",serif;color:var(--red)}
+.families h3{font-size:2.6rem;color:var(--red);margin-bottom:.5rem}
 
-/* Diyas */
-.lamps{text-align:center;background:radial-gradient(circle at 50% 60%,#5a0d14,var(--night) 70%)}
-#diyas{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem;margin:2rem auto;max-width:620px}
-.diya{width:78px;padding:4px;border:0;background:none;cursor:pointer}
-.diya svg{display:block;width:100%;overflow:visible}
+/* Gallery */
+#tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(min-width:760px){#tiles{grid-template-columns:repeat(3,1fr);gap:1.6rem}}
+.tile{padding:0;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:var(--red);border:3px solid var(--gold);border-radius:50% 50% 6px 6px/36% 36% 6px 6px}
+.tile>*{width:100%;height:100%;transition:transform .7s}
+.tile:hover>*{transform:scale(1.07)}
+dialog{margin:auto;padding:1rem;width:min(94vw,560px);max-height:94vh;border:3px solid var(--gold);background:var(--maroon);color:var(--ivory);text-align:center}
+dialog::backdrop{background:rgba(25,3,10,.85)}
+#view{height:min(66vh,680px);animation:appear .45s}
+#view>*{width:100%;height:100%;object-fit:contain}
+@keyframes appear{from{opacity:0;transform:scale(.96)}}
+
+/* Venue */
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.8rem}
+.place{padding:2.4rem 1.6rem;text-align:center;color:var(--ink);background:var(--ivory);border:3px double var(--red);outline:3px solid var(--gold);outline-offset:4px}
+.place h3{font-size:2rem;color:var(--red);margin:.2rem 0 .6rem}
+
+/* RSVP */
+form{display:grid;gap:1.2rem;padding:2rem 1.4rem;background:#fff;border:2px solid var(--gold)}
+label,legend{font-weight:600}
+form input:not([type=radio]),textarea{width:100%;margin-top:.3rem;padding:.7rem .8rem;border:1px solid #a88a58;border-radius:6px;background:var(--ivory);color:var(--ink)}
+fieldset{border:0;padding:0}
+fieldset label{display:inline-block;margin:.4rem 1.4rem 0 0;font-weight:400}
+form .btn{margin:0;background:var(--red);color:#fff}
+form .btn:disabled{opacity:.6}
+#status{font-weight:600;color:var(--blue)}
+#status.bad{color:var(--red)}
+
+/* Note, diyas, closing */
+.note{max-width:460px;margin:auto;padding:2.2rem 1.6rem;text-align:center;background:var(--sand);transform:rotate(-2deg);box-shadow:0 12px 26px rgba(56,32,28,.25)}
+.note p{font:400 1.4rem/1.45 "Rozha One",serif;color:var(--red)}
+.note footer{margin-top:.9rem;font-weight:600}
+#diyas{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;margin:1.5rem auto}
+.diya{width:74px;border:0;background:none;cursor:pointer;padding:4px}
+.diya svg{overflow:visible}
 .flame{opacity:0;transform-origin:30px 35px;transition:opacity .4s}
-.lit .flame{opacity:1;animation:flicker 1.3s ease-in-out infinite alternate;filter:drop-shadow(0 0 9px #ffb43c)}
-@keyframes flicker{0%{transform:scale(1) rotate(-3deg)}50%{transform:scale(.93,1.1) rotate(2deg)}100%{transform:scale(1.05,.95)}}
-#wish{min-height:3.6em;font-size:1.2rem;color:var(--glow)}
+.lit .flame{opacity:1;filter:drop-shadow(0 0 8px #ffb43c);animation:flicker 1.2s infinite alternate ease-in-out}
+@keyframes flicker{50%{transform:scale(.93,1.1) rotate(2deg)}100%{transform:scale(1.05,.95)}}
+.closing{overflow:hidden;padding-bottom:clamp(230px,36vw,400px);text-align:center;color:var(--ivory);background:linear-gradient(var(--maroon),#7b2145 45%,#d8693f 85%,#f7bf69)}
+.closing h2{color:var(--champagne);margin-bottom:.8rem}
+.closing .wrap{position:relative;z-index:3}
+.closing .names{font:400 clamp(2.8rem,12vw,5rem)/1.1 "Rozha One",serif;color:var(--champagne);margin-top:3rem}
 
-/* Note and closing */
-.child{background:var(--marigold)}
-.note{
-  max-width:450px;margin:auto;padding:2.2rem 1.6rem;text-align:center;color:var(--ink);
-  background:#fff0bd;transform:rotate(-2deg);box-shadow:0 12px 26px rgba(58,21,19,.35);
-}
-.note p{font:400 1.45rem/1.45 "Yatra One",serif;color:var(--kumkum)}
-.note footer{margin-top:1rem;font-weight:600}
-.host{margin-top:2.4rem}
-.host h3{font-size:2rem;color:var(--kumkum)}
-.end{text-align:center;padding-bottom:7rem}
-.end h2{margin-bottom:.6rem}
-
-#music{
-  position:fixed;right:14px;bottom:14px;z-index:15;padding:.6rem 1rem;border-radius:99px;
-  border:2px solid var(--gold);background:var(--night);color:var(--ivory);font-weight:600;cursor:pointer;
-}
-.petal{
-  position:fixed;top:-30px;z-index:10;width:14px;height:18px;pointer-events:none;
-  border-radius:80% 10% 80% 20%;animation:fall linear both;
-}
-@keyframes fall{to{transform:translate(80px,112vh) rotate(680deg)}}
-.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+#music{position:fixed;right:12px;bottom:12px;z-index:15;padding:.55rem 1rem;border:2px solid var(--gold);border-radius:99px;background:var(--maroon);color:var(--ivory);cursor:pointer}
+.petal{position:fixed;top:-30px;z-index:12;width:13px;height:17px;pointer-events:none;border-radius:80% 10% 80% 20%;animation:fall linear both}
+@keyframes fall{to{transform:translate(80px,112vh) rotate(640deg)}}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s}
 .js .reveal.show{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before{animation:none!important;transition:none!important}
+  #gate.open #scene{transform:none}
   .petal{display:none}
 }
 </style>
@@ -196,234 +194,344 @@ button{font-family:inherit}
 </head>
 <body>
 
-<div id="doors">
-  <div class="door l"><svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg></div>
-  <div class="door r"><svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg></div>
-  <div class="entry">
-    <p>॥ Shri Ganeshaya Namah ॥</p>
-    <button id="bell" type="button" aria-label="Ring the bell to enter">
-      <svg viewBox="0 0 120 130" aria-hidden="true">
-        <path d="M60 0v20" stroke="#ffe3a0" stroke-width="5"/>
-        <circle cx="60" cy="23" r="8" fill="none" stroke="#ffe3a0" stroke-width="5"/>
-        <circle cx="60" cy="112" r="10" fill="#b9771d"/>
-        <path d="M60 30C34 32 32 60 28 80 26 92 18 96 14 104H106C102 96 94 92 92 80 88 60 86 32 60 30Z" fill="#e9b44c"/>
-        <path d="M46 42C38 54 38 74 34 90" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/>
-        <path d="M29 78H91M14 104H106" stroke="#8a5a14" stroke-width="4"/>
-      </svg>
-    </button>
-    <p>Ring the bell to enter</p>
+<!-- Artwork library -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#fbe9c6"/><stop offset="1" stop-color="#dfb67c"/></linearGradient>
+    <linearGradient id="wood"><stop stop-color="#5d0c1c"/><stop offset=".5" stop-color="#94172b"/><stop offset="1" stop-color="#5d0c1c"/></linearGradient>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#24386b"/><stop offset=".5" stop-color="#a13a50"/><stop offset="1" stop-color="#fbc46f"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#fffbe8"/><stop offset="1" stop-color="#f6b64f"/></radialGradient>
+    <pattern id="jaal" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M23 9Q30 18 23 23 16 18 23 9ZM23 37Q30 28 23 23 16 28 23 37ZM9 23Q18 16 23 23 18 30 9 23ZM37 23Q28 16 23 23 28 30 37 23Z" fill="#b5652f" opacity=".28"/>
+    </pattern>
+    <pattern id="studs" width="43.3" height="45" x="670" y="260" patternUnits="userSpaceOnUse">
+      <rect x="4" y="4" width="35.3" height="37" fill="none" stroke="#c99a3f" stroke-width="1.5"/>
+      <circle cx="21.6" cy="22.5" r="5" fill="#f4dca0" stroke="#8a5d17" stroke-width="2"/>
+    </pattern>
+    <pattern id="merlon" width="32" height="24" y="136" patternUnits="userSpaceOnUse">
+      <path d="M3 24V10Q4 3 16 0 28 3 29 10V24Z" fill="#e9c58c" stroke="#b07a35"/>
+    </pattern>
+    <pattern id="win" width="40" height="56" patternUnits="userSpaceOnUse">
+      <path d="M13 44V24Q13 15 20 11 27 15 27 24V44Z" fill="#ffc862"/>
+    </pattern>
+    <clipPath id="archClip"><path d="M670 800V440Q668 400 694 396 692 356 726 350 730 312 766 312 778 286 800 268 822 286 834 312 870 312 874 350 908 356 906 396 932 400 930 440V800Z"/></clipPath>
+
+    <g id="flower"></g>
+
+    <symbol id="chhatri" viewBox="0 0 120 130">
+      <path d="M58 0h4v14h-4zM20 62C20 30 50 28 60 8 70 28 100 30 100 62ZM6 62H114L104 72H16ZM22 72h9v44h-9zM89 72h9v44h-9zM55 72h10v44H55zM14 114h92v16H14z" fill="currentColor"/>
+      <path d="M31 88Q43 70 55 88V72H31ZM65 88Q77 70 89 88V72H65Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="jharokha" viewBox="0 0 160 300">
+      <path d="M80 2V18M20 92C20 46 62 42 80 14 98 42 140 46 140 92Z" fill="#a01528" stroke="#c99a3f" stroke-width="3"/>
+      <path d="M4 92H156L144 106H16Z" fill="#f4dca0" stroke="#b07a35" stroke-width="2"/>
+      <path d="M20 106H140V212H20Z" fill="#fbe9c6" stroke="#b07a35" stroke-width="2"/>
+      <path d="M40 212V150Q42 134 56 134 62 122 80 114 98 122 104 134 118 134 120 150V212Z" fill="#24386b" stroke="#c99a3f" stroke-width="4"/>
+      <path d="M10 212H150V256H10Z" fill="#f4dca0" stroke="#b07a35" stroke-width="2"/>
+      <path d="M20 220l22 28 22-28 22 28 22-28 22 28 12-16M20 248l22-28 22 28 22-28 22 28 22-28 12 16" fill="none" stroke="#a01528" stroke-width="2"/>
+      <path d="M22 256Q30 288 80 298 130 288 138 256Z" fill="#dfb67c" stroke="#b07a35" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="peacock" viewBox="0 0 100 220">
+      <path d="M42 80C16 108 4 162 12 216 38 202 62 158 64 102Z" fill="#17766f" stroke="#c99a3f" stroke-width="1.5"/>
+      <g fill="#e2b04a" stroke="#0e4b52" stroke-width="1"><ellipse cx="19" cy="196" rx="5" ry="8"/><ellipse cx="21" cy="168" rx="5" ry="8"/><ellipse cx="37" cy="176" rx="5" ry="8"/><ellipse cx="29" cy="142" rx="5" ry="8"/><ellipse cx="47" cy="146" rx="5" ry="8"/><ellipse cx="42" cy="119" rx="4" ry="7"/></g>
+      <g fill="#24386b"><circle cx="19" cy="197" r="3"/><circle cx="21" cy="169" r="3"/><circle cx="37" cy="177" r="3"/><circle cx="29" cy="143" r="3"/><circle cx="47" cy="147" r="3"/><circle cx="42" cy="120" r="2.5"/></g>
+      <path d="M56 104V123M63 102V123" stroke="#8a5d17" stroke-width="2.5"/>
+      <path d="M66 26C56 34 60 50 50 62 36 78 34 94 46 105 62 112 78 98 77 78 77 62 71 52 77 36Z" fill="#2453a6"/>
+      <path d="M48 74C38 90 46 104 60 105 70 96 68 82 60 73Z" fill="#c99a3f"/>
+      <path d="M52 80Q50 92 60 99M58 78Q57 88 64 94" fill="none" stroke="#7a4b12" stroke-width="1.5"/>
+      <path d="M69 20L61 7M71 19V3M73 20L81 7" stroke="#17766f" stroke-width="1.6"/>
+      <g fill="#e2b04a"><circle cx="61" cy="7" r="2.6"/><circle cx="71" cy="3" r="2.6"/><circle cx="81" cy="7" r="2.6"/></g>
+      <circle cx="71" cy="28" r="9" fill="#2453a6"/><path d="M79 25L91 30 79 32Z" fill="#e2b04a"/>
+      <circle cx="74" cy="26" r="2.8" fill="#fff"/><circle cx="74.6" cy="26" r="1.4" fill="#111"/>
+      <path d="M40 123H88L78 134H50Z" fill="#e9c58c" stroke="#b07a35"/>
+    </symbol>
+
+    <g id="wall">
+      <g color="#e9c58c"><use href="#chhatri" x="710" y="-34" width="180" height="195"/><use href="#chhatri" x="600" y="44" width="92" height="100"/><use href="#chhatri" x="908" y="44" width="92" height="100"/><use href="#chhatri" x="300" y="20" width="120" height="130"/><use href="#chhatri" x="1180" y="20" width="120" height="130"/><use href="#chhatri" x="60" y="44" width="92" height="100"/><use href="#chhatri" x="1448" y="44" width="92" height="100"/></g>
+      <rect y="136" width="1600" height="24" fill="url(#merlon)"/>
+      <path id="wallShape" fill-rule="evenodd" fill="url(#stone)" d="M0 160H1600V900H0ZM670 800V440Q668 400 694 396 692 356 726 350 730 312 766 312 778 286 800 268 822 286 834 312 870 312 874 350 908 356 906 396 932 400 930 440V800Z"/>
+      <use href="#wallShape" style="fill:url(#jaal)" opacity="0"/>
+      <path fill-rule="evenodd" fill="url(#jaal)" d="M0 190H1600V800H0ZM660 800V240H940V800Z"/>
+      <path d="M0 160H1600V174H0Z" fill="#c99a3f"/><path d="M0 180H1600V186H0Z" fill="#a01528"/>
+      <path d="M660 800V236H940V800" fill="none" stroke="#a01528" stroke-width="4"/>
+      <path d="M670 800V440Q668 400 694 396 692 356 726 350 730 312 766 312 778 286 800 268 822 286 834 312 870 312 874 350 908 356 906 396 932 400 930 440V800" fill="none" stroke="#c99a3f" stroke-width="9"/>
+      <use href="#flower" transform="translate(697 282) scale(.17)"/><use href="#flower" transform="translate(903 282) scale(.17)"/>
+      <use href="#peacock" x="586" y="420" width="76" height="167"/>
+      <g transform="translate(1600) scale(-1 1)"><use href="#peacock" x="586" y="420" width="76" height="167"/><use href="#jharokha" x="370" y="290" width="180" height="338"/><use href="#jharokha" x="90" y="290" width="180" height="338"/></g>
+      <use href="#jharokha" x="370" y="290" width="180" height="338"/><use href="#jharokha" x="90" y="290" width="180" height="338"/>
+      <path d="M0 800H1600V900H0Z" fill="#c98f55"/><path d="M0 800H1600M0 832H1600M0 866H1600" stroke="#8a4f28" stroke-width="3"/>
+    </g>
+    <g id="doorL"><rect x="670" y="260" width="130" height="540" fill="url(#wood)"/><rect x="670" y="260" width="130" height="540" fill="url(#studs)" stroke="#c99a3f" stroke-width="4"/></g>
+    <g id="doorR"><rect x="800" y="260" width="130" height="540" fill="url(#wood)"/><rect x="800" y="260" width="130" height="540" fill="url(#studs)" stroke="#c99a3f" stroke-width="4"/></g>
+
+    <symbol id="palace" viewBox="0 0 1200 380">
+      <path d="M0 290H1200V380H0ZM190 220H1010V380H190ZM430 160H770V380H430Z" fill="currentColor"/>
+      <use href="#chhatri" x="510" y="-30" width="180" height="195"/>
+      <use href="#chhatri" x="425" y="78" width="80" height="87"/><use href="#chhatri" x="695" y="78" width="80" height="87"/>
+      <use href="#chhatri" x="190" y="115" width="100" height="108"/><use href="#chhatri" x="910" y="115" width="100" height="108"/>
+      <use href="#chhatri" x="315" y="146" width="70" height="76"/><use href="#chhatri" x="815" y="146" width="70" height="76"/>
+      <use href="#chhatri" x="20" y="196" width="90" height="97"/><use href="#chhatri" x="1090" y="196" width="90" height="97"/>
+      <path d="M200 280H1000V336H200ZM440 168H760V224H440ZM0 336H1200V380H0Z" fill="url(#win)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="gate">
+  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect x="660" y="250" width="280" height="560" fill="url(#light)"/>
+    <g clip-path="url(#archClip)"><g class="leaf l"><use href="#doorL"/></g><g class="leaf r"><use href="#doorR"/></g></g>
+    <use href="#wall"/>
+  </svg>
+  <div class="plaque">
+    <div class="om" aria-hidden="true">ॐ</div>
+    <p class="to" id="guest">Padharo Sa</p>
+    <p>You are invited to the wedding of</p>
+    <strong data-t="couple"></strong>
+    <button id="openBtn" type="button">Open the doors</button>
   </div>
 </div>
 
-<main id="site">
-  <header class="hero">
-    <div class="rays"></div>
-    <svg class="toran" aria-hidden="true">
-      <defs>
-        <pattern id="garland" width="120" height="84" patternUnits="userSpaceOnUse">
-          <g fill="#ffb52e">
-            <circle cx="0" cy="8" r="10"/><circle cx="15" cy="22" r="9"/>
-            <circle cx="45" cy="39" r="9"/><circle cx="75" cy="39" r="9"/>
-            <circle cx="105" cy="22" r="9"/><circle cx="120" cy="8" r="10"/>
-          </g>
-          <g fill="#f0641a">
-            <circle cx="29" cy="32" r="9"/><circle cx="60" cy="42" r="10"/><circle cx="91" cy="32" r="9"/>
-          </g>
-          <path d="M60 50q11 15 0 32q-11-17 0-32zM0 18q11 15 0 32zM120 18q-11 15 0 32z" fill="#7fb04a"/>
-        </pattern>
-      </defs>
-      <rect width="100%" height="84" fill="url(#garland)"/>
-    </svg>
-
-    <div class="darshan">
-      <svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
-      <div class="deity" id="deity"><span role="img" aria-label="Om">ॐ</span></div>
+<div id="site">
+  <nav aria-label="Main">
+    <div class="bar">
+      <a href="#home" id="mono"></a>
+      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu">
+        <li><a href="#countdown">Countdown</a></li><li><a href="#functions">Functions</a></li><li><a href="#family">Families</a></li>
+        <li><a href="#gallery">Gallery</a></li><li><a href="#venue">Venue</a></li><li><a href="#rsvp">RSVP</a></li>
+      </ul>
     </div>
+  </nav>
 
-    <p class="ganesh">॥ Shri Ganeshaya Namah ॥</p>
-    <p class="guest" id="guest" hidden></p>
-    <p class="blessing">With the infinite grace of God and the blessings of our ancestors, we invite you to the wedding of</p>
-    <h1>Aditya <span>weds</span> Preeti</h1>
-    <p class="date">Monday, 25 January 2027</p>
-
-    <svg class="skyline" viewBox="0 0 600 215" aria-hidden="true">
-      <defs>
-        <symbol id="shikhara" viewBox="0 0 120 240">
-          <path d="M60 2V34" stroke="#e9b44c" stroke-width="2"/>
-          <path d="M60 2L88 10 60 18Z" fill="#f28c1b"/>
-          <circle cx="60" cy="28" r="6" fill="#e9b44c"/>
-          <ellipse cx="60" cy="39" rx="18" ry="6" fill="#e9b44c"/>
-          <path d="M8 240V172C22 124 40 76 50 44H70C80 76 98 124 112 172V240Z" fill="#1c0306" stroke="#e9b44c" stroke-width="2"/>
-          <path d="M43 68H77M34 94H86M25 122H95M16 150H104M8 174H112M60 46V172M50 46Q40 110 30 172M70 46Q80 110 90 172" fill="none" stroke="#a8702a" stroke-width="1.5"/>
-          <path d="M42 240V206Q42 188 60 182 78 188 78 206V240Z" fill="#ffb43c"/>
-        </symbol>
-      </defs>
-      <use href="#shikhara" x="20" y="105" width="55" height="110"/>
-      <use href="#shikhara" x="525" y="105" width="55" height="110"/>
-      <use href="#shikhara" x="95" y="65" width="75" height="150"/>
-      <use href="#shikhara" x="430" y="65" width="75" height="150"/>
-      <use href="#shikhara" x="175" y="35" width="90" height="180"/>
-      <use href="#shikhara" x="335" y="35" width="90" height="180"/>
-      <use href="#shikhara" x="246" y="0" width="108" height="215"/>
-    </svg>
-  </header>
-
-  <div class="count">
-    <h2 id="countTitle">Until the baraat departs</h2>
-    <div id="timer">
-      <div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div>
-      <div><b id="m">0</b>minutes</div><div><b id="s">0</b>seconds</div>
-    </div>
-  </div>
-
-  <section class="prayer">
-    <div class="wrap center">
-      <h2>We Begin with Prayer</h2>
-      <div class="mantra-block reveal">
-        <p class="mantra">Mangalam Bhagwan Vishnuh, Mangalam Garudadhwajah<br>Mangalam Pundarikakshah, Mangalayatano Harih</p>
-        <p class="meaning">May Lord Vishnu, Garudadhwaja, the lotus-eyed Hari, bring auspiciousness to all.</p>
+  <main>
+    <header class="hero" id="home">
+      <span class="sun" data-speed=".22"></span>
+      <svg class="palace far" viewBox="0 0 1200 380" aria-hidden="true" data-speed=".12"><use href="#palace"/></svg>
+      <svg class="palace near" viewBox="0 0 1200 380" aria-hidden="true"><use href="#palace"/></svg>
+      <div>
+        <div class="deity" id="deity"><span role="img" aria-label="Om">ॐ</span></div>
+        <p>॥ Shri Ganeshaya Namah ॥</p>
+        <p data-t="invitation"></p>
+        <h1><span data-t="groom"></span> <small>weds</small> <span data-t="bride"></span></h1>
+        <p class="date" data-t="dateText"></p>
       </div>
-      <div class="mantra-block reveal">
-        <p class="mantra">Riddhi Siddhi sahit padharo, Gauriputra Ganesh<br>Sakutumb sab dev padharo, Brahma, Vishnu, Mahesh</p>
-        <p class="meaning">Come with Riddhi and Siddhi, O Ganesh, son of Gauri. Come with your families, all you gods, Brahma, Vishnu and Mahesh.</p>
+    </header>
+
+    <section class="center" id="countdown">
+      <div class="wrap narrow">
+        <div class="reveal">
+          <h2>With Divine Blessings</h2>
+          <div id="prayers"></div>
+        </div>
+        <div class="reveal">
+          <h2 id="countTitle" data-t="countdownTitle" style="margin-top:2rem"></h2>
+          <div id="timer">
+            <div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div><div><b id="m">0</b>minutes</div><div><b id="s">0</b>seconds</div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="families">
-    <div class="wrap center">
-      <h2>Two Families, One Bond</h2>
-      <div class="person reveal">
-        <h3>Aditya</h3>
-        <p>Grandson of Late Smt. Murti Devi and Shri Amar Singh Swami</p>
-        <p>Son of Smt. Sapna and Shri Shiv Kumar Swami</p>
-        <p>Village Mundi (Nangal), District Rewari, Haryana</p>
+    <section class="dark" id="functions" data-edge style="--edge:var(--ivory)">
+      <div class="wrap"><h2>Wedding Functions</h2><div id="eventList"></div></div>
+    </section>
+
+    <section id="family" data-edge style="--edge:var(--maroon)">
+      <div class="wrap center"><h2>Our Families</h2><div class="families" id="familyList"></div></div>
+    </section>
+
+    <section class="dark" id="gallery" data-edge style="--edge:var(--ivory)">
+      <div class="wrap"><h2>Royal Gallery</h2><div id="tiles"></div></div>
+    </section>
+
+    <section id="venue" data-edge style="--edge:var(--maroon)">
+      <div class="wrap"><h2>From Our Home to the Venue</h2><div class="places" id="placeList"></div></div>
+    </section>
+
+    <section style="padding-top:1rem">
+      <blockquote class="note reveal"><p data-t="childNote"></p><footer data-t="childName"></footer></blockquote>
+    </section>
+
+    <section id="rsvp" class="dark" data-edge style="--edge:var(--ivory)">
+      <div class="wrap narrow">
+        <h2>Will You Join Us?</h2>
+        <form id="form" style="color:var(--ink)">
+          <label>Your name<input name="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+          <label>Phone number<input name="phone" type="tel" required pattern="[+]?[0-9 \-]{10,16}" title="Enter a phone number with at least 10 digits" autocomplete="tel"></label>
+          <fieldset><legend>Will you attend?</legend>
+            <label><input type="radio" name="attending" value="yes" required checked> Yes, with joy</label>
+            <label><input type="radio" name="attending" value="no"> Sorry, I can't</label>
+          </fieldset>
+          <label id="countBox">Number of guests<input name="guests" type="number" min="1" max="20" value="1" required></label>
+          <label>Message (optional)<textarea name="message" rows="3" maxlength="500"></textarea></label>
+          <button class="btn" id="send">Send RSVP</button>
+          <p id="status" role="status"></p>
+        </form>
       </div>
-      <svg class="knot" viewBox="0 0 300 70" fill="none" stroke-width="7" stroke-linecap="round" aria-hidden="true">
-        <path d="M5 35C80-15 110 85 150 35S230-15 295 35" stroke="#ef6f8f"/>
-        <path d="M5 35C80 85 110-15 150 35S230 85 295 35" stroke="#f2a93b"/>
-        <circle cx="150" cy="35" r="13" fill="#e9b44c" stroke="#fff3d9" stroke-width="3"/>
-      </svg>
-      <div class="person reveal">
-        <h3>Preeti</h3>
-        <p>Daughter of Smt. Babita and Shri Manoj Swami</p>
-        <p>Najafgarh, New Delhi-43</p>
+    </section>
+
+    <section class="center" data-edge style="--edge:var(--maroon)">
+      <div class="wrap narrow reveal">
+        <h2>Awaiting Your Presence</h2>
+        <p data-t="waiting"></p>
+        <p style="margin-top:2rem">With regards</p>
+        <h3 data-t="host" style="font-size:2rem;color:var(--red)"></h3>
+        <p data-t="hostNote"></p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="wrap">
-      <h2>Wedding Functions</h2>
-      <div class="day reveal">
-        <div class="num">Saturday<b>23</b>January</div>
-        <dl>
-          <div><dt>Preetibhoj (feast)</dt><dd>11:00 AM</dd></div>
-          <div><dt>Bhaat</dt><dd>2:00 PM</dd></div>
-          <div><dt>Lagan</dt><dd>4:00 PM</dd></div>
-        </dl>
+    <section class="closing" data-edge style="--edge:var(--ivory)">
+      <svg class="palace near" viewBox="0 0 1200 380" aria-hidden="true"><use href="#palace"/></svg>
+      <div class="wrap narrow">
+        <h2>Light Seven Diyas</h2>
+        <p>One for each phera. Tap each diya to bless the couple.</p>
+        <div id="diyas"></div>
+        <p id="wish" aria-live="polite" style="min-height:3.4em"></p>
+        <p class="names reveal" data-t="couple"></p>
+        <p data-t="closing"></p>
+        <a class="btn" id="calendar" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <a class="btn" id="share" target="_blank" rel="noopener">Share on WhatsApp</a>
       </div>
-      <div class="day reveal">
-        <div class="num">Sunday<b>24</b>January</div>
-        <dl><div><dt>Chaak</dt><dd>2:00 PM</dd></div></dl>
-      </div>
-      <div class="day reveal">
-        <div class="num">Monday<b>25</b>January</div>
-        <dl>
-          <div><dt>Ghudchadhi</dt><dd>12:00 noon</dd></div>
-          <div><dt>Baraat departure</dt><dd>4:00 PM</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
+</div>
 
-  <section class="route">
-    <div class="wrap reveal">
-      <h2>Join the Baraat</h2>
-      <ol class="stops">
-        <li>
-          <h3>Our home</h3>
-          <p>Village Mundi (Nangal), District Rewari, Haryana</p>
-          <p>Departs Monday, 25 January at 4:00 PM</p>
-          <a class="btn" id="homeMap" target="_blank" rel="noopener" hidden>Map to our home</a>
-        </li>
-        <li>
-          <h3>Afariyas Farm</h3>
-          <p>IGL CNG Station, Village Paprawat, Najafgarh, New Delhi-43</p>
-          <a class="btn" id="venueMap" target="_blank" rel="noopener" hidden>Map to the venue</a>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="lamps">
-    <h2>Light Seven Diyas</h2>
-    <p>One for each phera. Tap each diya to bless the couple.</p>
-    <div id="diyas"></div>
-    <p id="wish" aria-live="polite"></p>
-  </section>
-
-  <section class="child">
-    <blockquote class="note">
-      <p>Old times are gone, it's the age of WhatsApp and Facebook! Forget them for a while and do come to my bhaiya's wedding, pleaj pleaj!</p>
-      <footer>Aarav Swami</footer>
-    </blockquote>
-  </section>
-
-  <section class="prayer">
-    <div class="wrap center reveal">
-      <h2>Awaiting Your Presence</h2>
-      <p>Shri Nihal, Shri Mahavir (SI HP), Ravidutt (Teacher), Vikas, Mahesh, Ayush, Anish<br>and the entire Swami family</p>
-      <div class="host">
-        <p>With regards</p>
-        <h3>Shri Amar Singh Swami</h3>
-        <p>and all relatives and friends</p>
-        <p>Swami Sweet and Restaurant (Dholu)</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="end">
-    <h2>Come, Bless the Couple</h2>
-    <p>Your presence and blessings will complete our joy.</p>
-    <a class="btn" id="calendar" target="_blank" rel="noopener">Add to Google Calendar</a>
-    <a class="btn" id="share" target="_blank" rel="noopener">Share on WhatsApp</a>
-  </section>
-</main>
-
+<dialog id="viewer" aria-label="Gallery image">
+  <div id="view"></div><p id="caption"></p>
+  <button class="btn" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next</button><button class="btn" id="close" type="button">Close</button>
+</dialog>
 <button id="music" type="button" hidden>Pause music</button>
 <audio id="song" loop preload="none"></audio>
 
 <script>
-/* ===== EDIT HERE ===== */
-const GANESH_IMAGE = "";  // e.g. "ganesh.jpg" (square photo), replaces the Om
-const SONG         = "";  // e.g. "song.mp3"
-const HOME_MAP     = "";  // Google Maps link for Village Mundi
-const VENUE_MAP    = "";  // Google Maps link for Afariyas Farm
-/* ===================== */
+/* =====================================================
+   ALL WEDDING DETAILS: EDIT ONLY THIS PART
+   Photos and music: keep the files beside index.html
+   ===================================================== */
+const HOME = 'Village Mundi (Nangal), District Rewari, Haryana';
+const CONFIG = {
+  groom: 'Aditya',
+  bride: 'Preeti',
+  date: '2027-01-25',
+  dateText: 'Monday, 25 January 2027',
+  countdownTo: '2027-01-25T16:00:00+05:30',
+  countdownTitle: 'Until the Baraat Departs',
+  invitation: 'With the infinite grace of God and the blessings of our ancestors, the Swami family invites you to the wedding of',
+  ganeshImage: '',          // 'ganesh.jpg'
+  music: '',                // 'song.mp3'
+  prayers: [
+    ['Mangalam Bhagwan Vishnuh, Mangalam Garudadhwajah, Mangalam Pundarikakshah, Mangalayatano Harih',
+     'May Lord Vishnu, Garudadhwaja, the lotus-eyed Hari, bring auspiciousness to all.'],
+    ['Riddhi Siddhi sahit padharo, Gauriputra Ganesh. Sakutumb sab dev padharo, Brahma, Vishnu, Mahesh',
+     'Come with Riddhi and Siddhi, O Ganesh, son of Gauri. Come with your families, all you gods, Brahma, Vishnu and Mahesh.']
+  ],
+  events: [
+    { icon:'thali',  title:'Preetibhoj', date:'Saturday, 23 January', time:'11:00 AM', venue:HOME, text:'A festive meal with family and friends.', map:'' },
+    { icon:'gift',   title:'Bhaat', date:'Saturday, 23 January', time:'2:00 PM', venue:HOME, text:"The maternal uncle's family brings gifts and blessings.", map:'' },
+    { icon:'kalash', title:'Lagan', date:'Saturday, 23 January', time:'4:00 PM', venue:HOME, text:'The lagan is received with prayers and blessings.', map:'' },
+    { icon:'chaak',  title:'Chaak', date:'Sunday, 24 January', time:'2:00 PM', venue:HOME, text:"The potter's wheel is worshipped with traditional songs.", map:'' },
+    { icon:'safa',   title:'Ghudchadhi', date:'Monday, 25 January', time:'12:00 noon', venue:HOME, text:'The groom mounts the decorated mare.', map:'' },
+    { icon:'dhol',   title:'Baraat', date:'Monday, 25 January', time:'Departs 4:00 PM', venue:'From ' + HOME, text:'The wedding procession sets out for Afariyas Farm.', map:'' }
+  ],
+  families: [
+    { name:'Aditya', photo:'', lines:['Grandson of Late Smt. Murti Devi and Shri Amar Singh Swami', 'Son of Smt. Sapna and Shri Shiv Kumar Swami', HOME] },
+    { name:'Preeti', photo:'', lines:['Daughter of Smt. Babita and Shri Manoj Swami', 'Najafgarh, New Delhi-43'] }
+  ],
+  photos: [],               // [{ src:'photo1.jpg', caption:'Aditya and Preeti' }]
+  places: [
+    { label:'The baraat departs from', name:'Our Home', address:HOME, map:'' },
+    { label:'The wedding venue', name:'Afariyas Farm', address:'IGL CNG Station, Village Paprawat, Najafgarh, New Delhi-43', map:'' }
+  ],
+  childNote: "Old times are gone, it's the age of WhatsApp and Facebook! Forget them for a while and do come to my bhaiya's wedding, pleaj pleaj!",
+  childName: 'Aarav Swami',
+  waiting: 'Shri Nihal, Shri Mahavir (SI HP), Ravidutt (Teacher), Vikas, Mahesh, Ayush, Anish and the entire Swami family',
+  host: 'Shri Amar Singh Swami',
+  hostNote: 'and all relatives and friends. Swami Sweet and Restaurant (Dholu)',
+  closing: 'Your presence and blessings will complete our joy.',
+  supabaseUrl: '',          // 'https://xxxx.supabase.co'
+  supabaseKey: ''           // publishable key only, never the secret key
+};
+/* ================= END OF EDITING ==================== */
 
 const $ = id => document.getElementById(id);
-const site = $('site'), doors = $('doors'), song = $('song'), music = $('music');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const mapBtn = url => url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open in Google Maps</a>` : '';
+const couple = CONFIG.groom + ' & ' + CONFIG.bride;
 
-/* Mandala */
-function ring(n, r, len, w, fill) {
-  const d = `M0 ${-r}C${w} ${-r - len * .3} ${w * .7} ${-r - len * .75} 0 ${-r - len}C${-w * .7} ${-r - len * .75} ${-w} ${-r - len * .3} 0 ${-r}Z`;
-  return Array.from({ length: n }, (_, i) =>
-    `<path d="${d}" transform="rotate(${i * 360 / n})" fill="${fill}" stroke="#ffe3a0" stroke-width="1.3"/>`).join('');
-}
-function dots(n, r, size) {
-  return Array.from({ length: n }, (_, i) =>
-    `<circle cy="${-r}" r="${size}" transform="rotate(${i * 360 / n})" fill="#ffe3a0"/>`).join('');
-}
-const art = ring(24, 138, 50, 17, '#a5182a') + dots(24, 193, 3) +
-  '<circle r="142" fill="#5c0a15" stroke="#e9b44c" stroke-width="3"/>' +
-  ring(16, 98, 42, 20, '#f28c1b') + dots(32, 135, 2) +
-  '<circle r="103" fill="#7d0e1c" stroke="#e9b44c" stroke-width="3"/>' +
-  ring(12, 62, 38, 19, '#ef6f8f') +
-  '<circle r="66" fill="#5c0a15" stroke="#e9b44c" stroke-width="3"/>';
-document.querySelectorAll('.mandala').forEach(el => { el.innerHTML = art; });
+/* Artwork */
+const ring = (n, r, len, w, fill) => Array.from({ length:n }, (_, i) =>
+  `<path d="M0 ${-r}C${w} ${-r-len*.3} ${w*.7} ${-r-len*.75} 0 ${-r-len}C${-w*.7} ${-r-len*.75} ${-w} ${-r-len*.3} 0 ${-r}Z" transform="rotate(${i*360/n})" fill="${fill}" stroke="#f4dca0" stroke-width="1.5"/>`).join('');
+$('flower').innerHTML = ring(20,92,48,17,'#24386b') + '<circle r="96" fill="#a01528" stroke="#c99a3f" stroke-width="4"/>' +
+  ring(14,56,36,16,'#e58a3c') + '<circle r="60" fill="#4a0a1a" stroke="#c99a3f" stroke-width="4"/>' +
+  ring(10,26,30,12,'#d9536f') + '<circle r="29" fill="#f4dca0"/>';
 
-/* Bell sound, made in the browser */
+const G = '#d9a441', R = '#a01528', B = '#24386b';
+const icons = {
+  thali:`<circle cx="50" cy="52" r="42" fill="${G}"/><circle cx="50" cy="52" r="35" fill="#f4dca0"/><circle cx="35" cy="38" r="11" fill="${R}"/><circle cx="64" cy="37" r="11" fill="#e58a3c"/><circle cx="72" cy="61" r="9" fill="#5e8f3d"/><circle cx="43" cy="66" r="15" fill="#fffaf0" stroke="${G}"/>`,
+  gift:`<path d="M16 44H84V90H16Z" fill="${R}"/><path d="M10 32H90V48H10Z" fill="#c22a3d"/><path d="M43 32H57V90H43Z" fill="${G}"/><path d="M50 32C22 30 22 6 38 10 48 13 50 32 50 32S52 13 62 10C78 6 78 30 50 32Z" fill="none" stroke="${G}" stroke-width="6"/>`,
+  kalash:`<path d="M50 42C30 40 20 28 16 18 32 18 46 26 50 42ZM50 42C70 40 80 28 84 18 68 18 54 26 50 42ZM50 42C36 32 32 18 36 6 48 16 52 28 50 42ZM50 42C64 32 68 18 64 6 52 16 48 28 50 42Z" fill="#5e8f3d"/><ellipse cx="50" cy="28" rx="12" ry="15" fill="#8a5427"/><path d="M30 40H70V49H30Z" fill="#f4dca0"/><path d="M32 49C10 62 20 94 50 94S90 62 68 49Z" fill="${G}"/><path d="M22 70H78" stroke="${R}" stroke-width="6"/>`,
+  chaak:`<path d="M44 80H56V96H44Z" fill="#6d4021"/><ellipse cx="50" cy="78" rx="44" ry="11" fill="#8a5427"/><ellipse cx="50" cy="74" rx="44" ry="11" fill="#b9753f"/><path d="M38 24H62L58 34C80 42 78 72 62 74H38C22 72 20 42 42 34Z" fill="#c5602a"/><path d="M27 52H73" stroke="#fff3d9" stroke-width="4" stroke-dasharray="5 5"/>`,
+  safa:`<path d="M20 56C10 70 14 88 28 96L38 60Z" fill="#c22a3d"/><path d="M14 62C6 32 32 18 56 20 82 22 94 44 86 64 62 52 36 54 14 62Z" fill="${R}"/><path d="M18 50C34 34 56 28 78 32M15 58C36 42 62 38 88 48" fill="none" stroke="${G}" stroke-width="4"/><path d="M62 38C56 20 62 8 74 2 78 16 74 28 62 38Z" fill="${B}"/><circle cx="62" cy="40" r="7" fill="#f4dca0" stroke="${G}" stroke-width="3"/>`,
+  dhol:`<path d="M20 30C38 20 62 20 80 30V74C62 84 38 84 20 74Z" fill="${R}"/><path d="M22 32L36 78 50 24 64 78 78 32" fill="none" stroke="#f4dca0" stroke-width="3"/><ellipse cx="20" cy="52" rx="9" ry="23" fill="#fff3d9" stroke="${G}" stroke-width="4"/><ellipse cx="80" cy="52" rx="9" ry="23" fill="#fff3d9" stroke="${G}" stroke-width="4"/><path d="M4 24L18 46M96 24L82 46" stroke="#6d4021" stroke-width="4" stroke-linecap="round"/>`
+};
+const icon = name => `<svg viewBox="0 0 100 100" aria-hidden="true">${icons[name] || icons.kalash}</svg>`;
+const art = (box, body) => `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${body}</svg>`;
+const bg = fill => `<rect width="300" height="400" fill="${fill}"/>`;
+const artworks = [
+  ['The royal gateway', art('590 120 420 640', '<rect x="0" y="-100" width="1600" height="1000" fill="url(#dusk)"/><rect x="660" y="250" width="280" height="560" fill="url(#light)"/><use href="#wall"/>')],
+  ['Peacock in the courtyard', art('0 0 300 400', bg('#f0d9ae') + bg('url(#jaal)') + '<use href="#flower" transform="translate(180 130) scale(.75)"/><use href="#peacock" x="60" y="30" width="165" height="363"/>')],
+  ['The palace at dusk', art('0 0 300 400', bg('url(#dusk)') + '<circle cx="150" cy="250" r="58" fill="#ffe19a"/><g color="#36091a"><use href="#palace" x="-300" y="115" width="900" height="285"/></g>')],
+  ['Jharokha', art('0 0 300 400', bg('#c98f55') + bg('url(#jaal)') + '<use href="#jharokha" x="54" y="20" width="192" height="360"/>')],
+  ['Mandala of blessings', art('0 0 300 400', bg('#4a0a1a') + '<use href="#flower" transform="translate(150 200)"/><use href="#flower" transform="translate(0 0) scale(.6)"/><use href="#flower" transform="translate(300 0) scale(.6)"/><use href="#flower" transform="translate(0 400) scale(.6)"/><use href="#flower" transform="translate(300 400) scale(.6)"/>')],
+  ['Mangal kalash', art('0 0 300 400', bg('#24386b') + '<use href="#flower" transform="translate(150 200) scale(1.05)"/><circle cx="150" cy="200" r="104" fill="#fff7e6" stroke="#c99a3f" stroke-width="5"/><g transform="translate(72 118) scale(1.56)">' + icons.kalash + '</g>')]
+];
+
+/* Fill the page from CONFIG */
+document.title = `${CONFIG.groom} weds ${CONFIG.bride} | ${CONFIG.dateText}`;
+document.querySelectorAll('[data-t]').forEach(el => { el.textContent = el.dataset.t === 'couple' ? couple : CONFIG[el.dataset.t]; });
+$('mono').textContent = CONFIG.groom[0] + ' & ' + CONFIG.bride[0];
+$('prayers').innerHTML = CONFIG.prayers.map(([m, t]) => `<p class="mantra">${esc(m)}</p><p>${esc(t)}</p>`).join('');
+$('eventList').innerHTML = CONFIG.events.map(e => `<article class="event reveal">${icon(e.icon)}<h3>${esc(e.title)}</h3><p class="when">${esc(e.date)}<br>${esc(e.time)}</p><p>${esc(e.text)}</p><p class="where">${esc(e.venue)}</p>${mapBtn(e.map)}</article>`).join('');
+$('familyList').innerHTML = CONFIG.families.map(f => `<article class="reveal"><div class="frame">${f.photo
+  ? `<img src="${esc(f.photo)}" alt="${esc(f.name)}" loading="lazy">`
+  : `<svg viewBox="-110 -140 220 280" aria-hidden="true"><rect x="-110" y="-140" width="220" height="280" fill="#4a0a1a"/><use href="#flower" transform="scale(.74)"/><circle r="48" fill="#fff7e6" stroke="#c99a3f" stroke-width="4"/></svg><b>${esc(f.name[0])}</b>`}</div><h3>${esc(f.name)}</h3>${f.lines.map(l => `<p>${esc(l)}</p>`).join('')}</article>`).join('');
+$('placeList').innerHTML = CONFIG.places.map(p => `<article class="place reveal"><p>${esc(p.label)}</p><h3>${esc(p.name)}</h3><p>${esc(p.address)}</p>${mapBtn(p.map)}</article>`).join('');
+if (CONFIG.ganeshImage) {
+  const img = new Image();
+  img.alt = 'Lord Ganesh';
+  img.onload = () => $('deity').replaceChildren(img);
+  img.src = CONFIG.ganeshImage;
+}
+const guest = new URLSearchParams(location.search).get('to');
+if (guest) $('guest').textContent = 'Dear ' + guest.slice(0, 50) + ',';
+
+/* Gallery */
+const gallery = CONFIG.photos.map(p => [p.caption || 'Photo', `<img src="${esc(p.src)}" alt="${esc(p.caption || 'Wedding photo')}" loading="lazy">`]).concat(artworks);
+$('tiles').innerHTML = gallery.map(([name, html], i) => `<button class="tile reveal" type="button" data-i="${i}" aria-label="View: ${esc(name)}">${html}</button>`).join('');
+let current = 0;
+function show(i) {
+  current = (i + gallery.length) % gallery.length;
+  const fresh = $('view').cloneNode(false);
+  fresh.innerHTML = gallery[current][1];
+  $('view').replaceWith(fresh);
+  $('caption').textContent = gallery[current][0];
+}
+$('tiles').addEventListener('click', e => {
+  const tile = e.target.closest('.tile');
+  if (tile) { show(+tile.dataset.i); $('viewer').showModal(); }
+});
+$('prev').onclick = () => show(current - 1);
+$('next').onclick = () => show(current + 1);
+$('close').onclick = () => $('viewer').close();
+$('viewer').addEventListener('click', e => { if (e.target === $('viewer')) $('viewer').close(); });
+$('viewer').addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') show(current - 1);
+  if (e.key === 'ArrowRight') show(current + 1);
+});
+
+/* Sound and petals */
 let audio;
 function chime(freq, volume, length) {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -431,120 +539,66 @@ function chime(freq, volume, length) {
   audio = audio || new AC();
   audio.resume();
   const now = audio.currentTime;
-  [[1, 1], [2, .55], [2.76, .35], [5.4, .15]].forEach(([ratio, level]) => {
+  [[1,1],[2,.55],[2.76,.35],[5.4,.15]].forEach(([ratio, level]) => {
     const osc = audio.createOscillator(), gain = audio.createGain();
     osc.frequency.value = freq * ratio;
     gain.gain.setValueAtTime(volume * level, now);
     gain.gain.exponentialRampToValueAtTime(.0001, now + length / Math.sqrt(ratio));
     osc.connect(gain).connect(audio.destination);
-    osc.start(now);
-    osc.stop(now + length);
+    osc.start(now); osc.stop(now + length);
   });
 }
-
-/* Flower shower */
-function shower(count) {
-  const colors = ['#ffb52e', '#f0641a', '#ef6f8f', '#d3203f'];
+function petals(count) {
+  const colors = ['#f2a93b', '#d9536f', '#c22a3d', '#f4dca0'];
   for (let i = 0; i < count; i++) {
     const p = document.createElement('i');
     p.className = 'petal';
-    p.style.background = colors[i % 4];
-    p.style.left = Math.random() * 95 + 'vw';
-    p.style.animationDuration = 4 + Math.random() * 5 + 's';
-    p.style.animationDelay = Math.random() * 4 + 's';
+    p.style.cssText = `left:${Math.random()*95}vw;background:${colors[i%4]};animation-duration:${5+Math.random()*5}s;animation-delay:${Math.random()*4}s`;
     p.addEventListener('animationend', () => p.remove());
     document.body.append(p);
   }
 }
 
-/* Entry */
+/* Opening */
+const site = $('site'), song = $('song'), music = $('music');
 document.body.classList.add('locked');
 site.inert = true;
-$('bell').addEventListener('click', () => {
-  $('bell').classList.add('ring');
-  chime(620, .25, 4);
-  setTimeout(() => chime(620, .18, 4), 550);
-  if (SONG) {
-    song.src = SONG;
+$('openBtn').addEventListener('click', () => {
+  chime(620, .22, 4);
+  setTimeout(() => chime(620, .16, 4), 600);
+  $('gate').classList.add('open');
+  if (CONFIG.music) {
+    song.src = CONFIG.music;
     song.play().then(() => { music.hidden = false; }).catch(() => {});
   }
   setTimeout(() => {
-    doors.classList.add('open');
+    $('gate').remove();
     document.body.classList.remove('locked');
     site.inert = false;
-    shower(40);
-    setTimeout(() => doors.remove(), 2100);
-  }, 1000);
-}, { once: true });
-
+    petals(36);
+  }, 3100);
+}, { once:true });
 music.addEventListener('click', () => {
   if (song.paused) { song.play(); music.textContent = 'Pause music'; }
   else { song.pause(); music.textContent = 'Play music'; }
 });
 
-/* Personal details and links */
-if (GANESH_IMAGE) {
-  const img = new Image();
-  img.alt = 'Lord Ganesh';
-  img.onload = () => $('deity').replaceChildren(img);
-  img.src = GANESH_IMAGE;
+/* Mobile menu */
+function menu(open) {
+  $('menu').classList.toggle('show', open);
+  $('menuBtn').setAttribute('aria-expanded', open);
+  $('menuBtn').textContent = open ? 'Close' : 'Menu';
 }
-[['homeMap', HOME_MAP], ['venueMap', VENUE_MAP]].forEach(([id, url]) => {
-  if (url) { $(id).href = url; $(id).hidden = false; }
-});
-const guest = new URLSearchParams(location.search).get('to');
-if (guest) {
-  $('guest').textContent = 'Dear ' + guest.slice(0, 60) + ',';
-  $('guest').hidden = false;
-}
-$('calendar').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
-  action: 'TEMPLATE',
-  text: 'Aditya weds Preeti',
-  dates: '20270125/20270126',
-  details: 'Ghudchadhi: 12:00 noon. Baraat departure from Village Mundi: 4:00 PM.',
-  location: 'Afariyas Farm, IGL CNG Station, Village Paprawat, Najafgarh, New Delhi-43'
-});
-$('share').href = 'https://wa.me/?text=' + encodeURIComponent(
-  'You are invited to the wedding of Aditya and Preeti on Monday, 25 January 2027. ' +
-  location.origin + location.pathname
-);
-
-/* Seven diyas, one note of the scale each */
-const notes = [262, 294, 330, 349, 392, 440, 494];
-let lit = 0;
-notes.forEach((note, i) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'diya';
-  b.setAttribute('aria-label', 'Light diya ' + (i + 1));
-  b.innerHTML = `<svg viewBox="0 0 60 60" aria-hidden="true">
-    <path d="M4 38Q10 58 30 58T56 38Z" fill="#c5602a"/>
-    <ellipse cx="30" cy="38" rx="26" ry="5" fill="#e9b44c"/>
-    <path d="M30 38v-5" stroke="#fff3d9" stroke-width="3"/>
-    <g class="flame"><path d="M30 6Q44 24 30 36 16 24 30 6Z" fill="#ff9d1e"/><path d="M30 17Q37 27 30 34 23 27 30 17Z" fill="#fff2b0"/></g>
-  </svg>`;
-  b.addEventListener('click', () => {
-    b.classList.add('lit');
-    b.setAttribute('aria-label', 'Diya ' + (i + 1) + ' is lit');
-    chime(note, .18, 2);
-    lit++;
-    if (lit === 7) {
-      $('wish').textContent = 'All seven are lit. May their life together always be full of light.';
-      shower(60);
-    } else {
-      $('wish').textContent = lit + ' of 7 lit';
-    }
-  }, { once: true });
-  $('diyas').append(b);
-});
+$('menuBtn').onclick = () => menu(!$('menu').classList.contains('show'));
+$('menu').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
 
 /* Countdown */
-const target = new Date('2027-01-25T16:00:00+05:30').getTime();
+const target = new Date(CONFIG.countdownTo).getTime();
 function tick() {
   const left = Math.floor((target - Date.now()) / 1000);
   if (left <= 0) {
     $('timer').hidden = true;
-    $('countTitle').textContent = 'The baraat is on its way!';
+    $('countTitle').textContent = 'The Baraat Is on Its Way!';
     clearInterval(clock);
     return;
   }
@@ -556,15 +610,96 @@ function tick() {
 const clock = setInterval(tick, 1000);
 tick();
 
-/* Reveal on scroll */
+/* RSVP */
+const form = $('form'), online = CONFIG.supabaseUrl && CONFIG.supabaseKey;
+if (!online) $('send').textContent = 'Send RSVP on WhatsApp';
+form.addEventListener('change', () => {
+  const no = form.elements.attending.value === 'no';
+  $('countBox').hidden = no;
+  form.elements.guests.disabled = no;
+});
+function say(text, bad) { $('status').textContent = text; $('status').classList.toggle('bad', !!bad); }
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = form.elements, yes = f.attending.value === 'yes';
+  const data = { name:f.name.value.trim(), phone:f.phone.value.trim(), attending:yes, guests:yes ? Number(f.guests.value) : 0, message:f.message.value.trim() };
+  if (data.name.length < 2) { say('Please enter your name.', true); return; }
+  if (!online) {
+    const text = `RSVP for ${couple}\nName: ${data.name}\nPhone: ${data.phone}\nAttending: ${yes ? 'Yes, ' + data.guests + ' guest(s)' : 'No'}${data.message ? '\nMessage: ' + data.message : ''}`;
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    say('Choose your contact in our family on WhatsApp and press send.');
+    return;
+  }
+  $('send').disabled = true;
+  say('Sending...');
+  try {
+    const res = await fetch(CONFIG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rsvps', {
+      method:'POST',
+      headers:{ apikey:CONFIG.supabaseKey, 'Content-Type':'application/json', Prefer:'return=minimal' },
+      body:JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    $('countBox').hidden = false;
+    f.guests.disabled = false;
+    say(yes ? 'Thank you! We look forward to welcoming you.' : 'Thank you for letting us know. We will miss you.');
+    if (yes) petals(30);
+  } catch (err) {
+    say("Your RSVP wasn't sent. Check your internet and try again.", true);
+  } finally {
+    $('send').disabled = false;
+  }
+});
+
+/* Seven diyas */
+let lit = 0;
+[262,294,330,349,392,440,494].forEach((note, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'diya';
+  b.setAttribute('aria-label', 'Light diya ' + (i + 1));
+  b.innerHTML = '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M4 38Q10 58 30 58T56 38Z" fill="#c5602a"/><ellipse cx="30" cy="38" rx="26" ry="5" fill="#e9b44c"/><g class="flame"><path d="M30 6Q44 24 30 36 16 24 30 6Z" fill="#ff9d1e"/><path d="M30 17Q37 27 30 34 23 27 30 17Z" fill="#fff2b0"/></g></svg>';
+  b.addEventListener('click', () => {
+    b.classList.add('lit');
+    b.setAttribute('aria-label', 'Diya ' + (i + 1) + ' is lit');
+    chime(note, .18, 2);
+    lit++;
+    $('wish').textContent = lit === 7 ? 'All seven are lit. May their life together always be full of light.' : lit + ' of 7 lit';
+    if (lit === 7) petals(50);
+  }, { once:true });
+  $('diyas').append(b);
+});
+
+/* Calendar and share */
+const day = CONFIG.date.replace(/-/g, '');
+const after = new Date(new Date(CONFIG.date + 'T00:00:00Z').getTime() + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
+const venue = CONFIG.places[CONFIG.places.length - 1];
+$('calendar').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+  action:'TEMPLATE', text:`${CONFIG.groom} weds ${CONFIG.bride}`, dates:day + '/' + after,
+  details:CONFIG.events.map(e => `${e.title}: ${e.date}, ${e.time}`).join('\n'), location:venue.name + ', ' + venue.address
+});
+$('share').href = 'https://wa.me/?text=' + encodeURIComponent(`You are invited to the wedding of ${couple} on ${CONFIG.dateText}. ${location.origin}${location.pathname}`);
+
+/* Scroll reveal and parallax */
 const items = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
+  const io = new IntersectionObserver(list => list.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
+  }), { threshold:.12 });
   items.forEach(el => io.observe(el));
-} else {
-  items.forEach(el => el.classList.add('show'));
+} else items.forEach(el => el.classList.add('show'));
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const layers = document.querySelectorAll('[data-speed]');
+  let waiting = false;
+  addEventListener('scroll', () => {
+    if (waiting || scrollY > innerHeight * 1.5) return;
+    waiting = true;
+    requestAnimationFrame(() => {
+      layers.forEach(el => { el.style.translate = `0 ${scrollY * el.dataset.speed}px`; });
+      waiting = false;
+    });
+  }, { passive:true });
 }
 </script>
 </body>
