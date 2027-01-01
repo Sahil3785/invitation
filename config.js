@@ -8,7 +8,8 @@ export default {
   countdownTo: '2027-01-25T16:00:00+05:30',
   countdownTitle: 'Until the baraat departs',
   invitation: 'With the infinite grace of God and the blessings of our ancestors, the Swami family invites you to share our joy.',
-  music: '',        // after uploading the file, write 'song.mp3' here
+  music: 'song.mp3',                // leave '' to play the site's own soft tune
+  musicLoop: [3.287, 41.16],       // seconds: on reaching the second, jump back to the first
 
   // One line of the mantra per entry
   mantra: [

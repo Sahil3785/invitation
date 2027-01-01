@@ -109,7 +109,10 @@ function readScroll() {
   if (n !== lastVow) {
     $('vowNo').textContent = `Phera ${n + 1}`;
     $('vowText').textContent = C.vows[n];
-    if (state.mandap && n > lastVow) chime([262,294,330,349,392,440,494][n] || 494, .1, 2);
+    if (state.mandap && n > lastVow) {
+      dispatchEvent(new Event('vow'));     // music.js softens the song under the bell
+      chime([262,294,330,349,392,440,494][n] || 494, .1, 2);
+    }
     lastVow = n;
   }
 }
@@ -171,21 +174,12 @@ if (calm) {
     .finally(readyToOpen);
 }
 
-const song = $('song'), music = $('music');
 $('seal').addEventListener('click', () => {
   opening = true;
   $('gate').classList.add('open');
   chime(620, .22, 4);
   setTimeout(() => chime(620, .16, 4), 550);
-  if (C.music) {
-    song.src = C.music;
-    song.play().then(() => { music.hidden = false; }).catch(() => {});
-  }
 }, { once:true });
-music.addEventListener('click', () => {
-  if (song.paused) { song.play(); music.textContent = 'Pause music'; }
-  else { song.pause(); music.textContent = 'Play music'; }
-});
 
 /* Flip calendar countdown */
 $('mandala').innerHTML = Array.from({ length:36 }, (_, i) =>
